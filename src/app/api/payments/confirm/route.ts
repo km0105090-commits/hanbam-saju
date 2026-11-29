@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { PRODUCTS, type ProductId } from "@/config/products";
+import { priceOf, unlocksOf } from "@/config/products";
 
 /**
  * 토스페이먼츠 결제 승인 (아직 화면과 연결 전인 뼈대)
@@ -17,10 +17,11 @@ export async function POST(req: Request) {
     paymentKey: string;
     orderId: string;
     amount: number;
-    productId: ProductId;
+    /** 단품 id(love 등) 또는 묶음 id(love-match 등) */
+    productId: string;
   };
-  const product = PRODUCTS[productId];
-  if (!product || product.price !== amount) {
+  const price = priceOf(productId);
+  if (price === null || price !== amount) {
     return NextResponse.json({ error: "결제 금액이 상품 가격과 달라요." }, { status: 400 });
   }
   const res = await fetch("https://api.tosspayments.com/v1/payments/confirm", {
@@ -33,6 +34,6 @@ export async function POST(req: Request) {
   });
   const data = await res.json();
   if (!res.ok) return NextResponse.json({ error: data.message ?? "결제 승인에 실패했어요." }, { status: res.status });
-  // TODO: 여기서 주문을 DB 에 저장하고, 전체 풀이 생성(AI)을 시작합니다.
-  return NextResponse.json({ ok: true, orderId: data.orderId, method: data.method, approvedAt: data.approvedAt });
+  // TODO: 여기서 주문을 DB 에 저장하고, 전체 풀이 생성(AI)을 시작합니다. 묶음이면 unlocks 의 상품을 모두 열어요.
+  return NextResponse.json({ ok: true, orderId: data.orderId, method: data.method, approvedAt: data.approvedAt, unlocks: unlocksOf(productId) });
 }

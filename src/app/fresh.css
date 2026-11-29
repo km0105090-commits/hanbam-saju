@@ -459,3 +459,37 @@ h1, h2, h3, .title, .view-title { font-family: var(--sans); letter-spacing: -.04
 @media (prefers-reduced-motion: reduce) {
   .hx-img, .hx-video, .tool-one::after, .hx-eyebrow::before { animation: none !important; }
 }
+
+/* ---------------------------------------------------------------------
+   이어서 보면 좋은 풀이 (결과 아래 추천) · 결제 시트 단품/묶음 선택
+   --------------------------------------------------------------------- */
+.fx-next { margin: 34px 0 8px; padding: 26px 18px 20px; border-radius: 26px;
+  background: radial-gradient(110% 90% at 0% 0%, rgba(255,74,107,.16), transparent 60%), var(--glass); border: 1px solid var(--stroke); }
+.fx-next-eyebrow { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--cherry); }
+.fx-next-lead { margin: 8px 0 18px; font-size: 16px; line-height: 1.65; color: var(--text); word-break: keep-all; font-weight: 600; }
+.fx-next-list { display: grid; gap: 10px; }
+.fx-next-card { display: grid; gap: 8px; width: 100%; text-align: left; padding: 16px 16px 14px; border-radius: 20px;
+  background: rgba(9,11,23,.55); border: 1px solid var(--stroke); color: var(--text); font: inherit; cursor: pointer;
+  transition: transform .25s var(--spring), border-color .2s; }
+.fx-next-card:hover { border-color: rgba(255,74,107,.55); }
+.fx-next-card:active { transform: scale(.98); }
+.fx-next-card:focus-visible { outline: 2px solid var(--cherry); outline-offset: 2px; }
+.fx-next-tag { font-size: 11px; font-weight: 600; color: var(--text-3); letter-spacing: .02em; }
+.fx-next-line { font-size: 14.5px; line-height: 1.65; color: var(--text-2); word-break: keep-all; }
+.fx-next-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 2px; }
+.fx-next-foot b { font-size: 14px; color: var(--text); }
+.fx-next-foot b::after { content: " →"; color: var(--cherry); }
+.fx-next-foot span { font-size: 13px; color: var(--butter); font-variant-numeric: tabular-nums; }
+
+.fx-plans { display: grid; gap: 10px; padding-block: 12px; }
+.fx-plan { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center;
+  padding: 14px 14px; border-radius: 18px; border: 1px solid var(--stroke-2); background: var(--glass); cursor: pointer; transition: border-color .2s, background .2s; }
+.fx-plan:has(input:checked) { border-color: var(--cherry); background: rgba(255,74,107,.1); }
+.fx-plan input { width: 18px; height: 18px; margin: 0; accent-color: var(--cherry); }
+.fx-plan-txt { display: grid; gap: 3px; min-width: 0; }
+.fx-plan-txt b { font-size: 15px; }
+.fx-plan-txt small { font-size: 12px; line-height: 1.5; color: var(--text-3); word-break: keep-all; }
+.fx-plan-price { display: grid; justify-items: end; gap: 1px; font-variant-numeric: tabular-nums; }
+.fx-plan-price b { font-size: 17px; color: var(--butter); }
+.fx-plan-price s { font-size: 12px; color: var(--text-3); }
+.fx-plan-price em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--cherry); }

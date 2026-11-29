@@ -579,15 +579,21 @@ function openPaySheet(prod: keyof typeof PRODUCTS, onSample: () => void) {
 /* 유료 풀이 결과 화면에 공유 카드 버튼 달기                                   */
 /* ------------------------------------------------------------------ */
 
-type LegacyState = { name?: string; prod?: string; birth?: string; cal?: string; leap?: boolean; time?: string | null; sj?: number | null; gender?: string };
+export type LegacyState = { name?: string; prod?: string; birth?: string; cal?: string; leap?: boolean; time?: string | null; sj?: number | null; gender?: string; status?: string; want?: string };
+
+/** 샘플 화면이 넘겨준 입력값으로 만세력을 계산해요. 날짜가 이상하면 null */
+export function legacySaju(s: LegacyState): SajuResult | null {
+  if (!s?.birth) return null;
+  const [y, m, d] = s.birth.split(".").map(Number);
+  const prof: Profile = { name: s.name || "나", gender: s.gender === "남성" ? "male" : "female", year: y, month: m, day: d, calendar: s.cal === "음력" ? "lunar" : "solar", leap: !!s.leap, sijin: s.sj != null && s.sj >= 0 ? s.sj : null };
+  try { return sajuOf(prof); } catch { return null; }
+}
 
 export function decorateResult(s: LegacyState) {
   const body = document.getElementById("resultBody");
   if (!body || !s?.birth || body.querySelector("[data-sharecard]")) return;
-  const [y, m, d] = s.birth.split(".").map(Number);
-  const prof: Profile = { name: s.name || "나", gender: s.gender === "남성" ? "male" : "female", year: y, month: m, day: d, calendar: s.cal === "음력" ? "lunar" : "solar", leap: !!s.leap, sijin: s.sj != null && s.sj >= 0 ? s.sj : null };
-  let r: SajuResult;
-  try { r = sajuOf(prof); } catch { return; }
+  const r = legacySaju(s);
+  if (!r) return;
   const bal = elementBalance(r);
   const title = (PRODUCTS as Record<string, { title: string }>)[s.prod || "love"]?.title || "한밤사주";
   const anchor = body.querySelector(".locked-wrap");
