@@ -1,10 +1,12 @@
 /**
  * 새 기능 연결점. 샘플 화면 스크립트(public/legacy/app.js)가 화면을 바꿀 때 window.HanbamFeatures 를 불러요.
  *  - show(view): 오늘의 운세(today) · 내 명식(chart) · 궁합(gunghap) · 인연(inyeon) · 한 가지 질문(one) 화면을 그림
- *  - result(state): 유료 풀이 무료 미리보기에 공유 카드 버튼을 붙임
+ *  - result(state): 유료 풀이 무료 미리보기에 공유 카드 버튼과 "이어서 보면 좋은 풀이" 추천을 붙임
+ *  - payOptions(prod): 결제 시트에 단품/묶음 선택 칸을 그림 (묶음이 없는 상품은 null)
  */
+import { decorateNext, payOptions } from "./crossSell";
 import { setupScrollScene } from "./scrollScene";
-import { decorateResult, renderChart, renderGunghap, renderInyeon, renderOne, renderToday } from "./views";
+import { decorateResult, type LegacyState, renderChart, renderGunghap, renderInyeon, renderOne, renderToday } from "./views";
 
 export const FEATURE_VIEWS = ["chart", "gunghap", "inyeon", "one"] as const;
 
@@ -28,13 +30,17 @@ function show(view: string) {
 }
 
 export function installFeatures() {
-  window.HanbamFeatures = { views: [...FEATURE_VIEWS], show, result: decorateResult };
+  const result = (s: LegacyState) => {
+    try { decorateResult(s); } catch (e) { console.error(e); }
+    try { decorateNext(s); } catch (e) { console.error(e); }
+  };
+  window.HanbamFeatures = { views: [...FEATURE_VIEWS], show, result, payOptions };
   // 홈이 이미 떠 있으면 바로 장면을 준비해요.
   if (document.getElementById("v-home") && !document.getElementById("v-home")!.hidden) setupScrollScene();
 }
 
 declare global {
   interface Window {
-    HanbamFeatures?: { views: string[]; show: (v: string) => boolean; result: typeof decorateResult };
+    HanbamFeatures?: { views: string[]; show: (v: string) => boolean; result: (s: LegacyState) => void; payOptions: (prod: string) => string | null };
   }
 }

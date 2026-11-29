@@ -1587,7 +1587,7 @@
     back.className = "sheet-back";
     back.innerHTML = '<div class="sheet pad" role="dialog" aria-modal="true" aria-label="전체 풀이 열기"><div class="grab"></div>' +
       '<h2 style="font-size:19px">전체 풀이 열기</h2>' +
-      '<div class="sheet-price"><span>' + PR().title + ' · 11개 장 · 웹 + PDF</span><b>' + PR().price + '</b></div>' +
+      ((window.HanbamFeatures && window.HanbamFeatures.payOptions && window.HanbamFeatures.payOptions(CUR)) || '<div class="sheet-price"><span>' + PR().title + ' · 11개 장 · 웹 + PDF</span><b>' + PR().price + '</b></div>') +
       '<div class="agree"><label class="all"><input type="checkbox" id="ag-all"><span>아래 내용에 모두 동의해요</span></label>' +
       '<label><input type="checkbox" class="ag"><span>[필수] 이용약관에 동의해요</span></label>' +
       '<label><input type="checkbox" class="ag"><span>[필수] 개인정보 수집·이용(생년월일시, 이메일)에 동의해요</span></label>' +
@@ -1600,6 +1600,8 @@
     function sync() { var ok = Array.prototype.every.call(ags, function (a) { return a.checked; }); all.checked = ok; pay.disabled = !ok; }
     all.addEventListener("change", function () { ags.forEach(function (a) { a.checked = all.checked; }); sync(); });
     ags.forEach(function (a) { a.addEventListener("change", sync); });
+    /* 단품/묶음 선택 칸이 있으면 고른 것을 기억해 둬요. 실제 결제 때 이 id 로 서버가 가격을 확인해요. */
+    back.querySelectorAll('input[name="fx-plan"]').forEach(function (r) { r.addEventListener("change", function () { back.dataset.plan = r.value; }); });
     pay.addEventListener("click", function () { back.querySelector("#sheetMsg").hidden = false; });
     function close() { back.remove(); document.removeEventListener("keydown", onKey); }
     function onKey(e) { if (e.key === "Escape") close(); }

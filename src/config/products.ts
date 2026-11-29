@@ -10,3 +10,51 @@ export const PRODUCTS = {
 } as const;
 
 export type ProductId = keyof typeof PRODUCTS;
+
+/**
+ * 묶음 상품. 결제 화면에서 단품 옆에 "같이 보면 할인"으로 보여 줘요.
+ * 가격을 바꾸려면 price 만 고치면 돼요. (정가 합계·할인율은 자동 계산)
+ */
+export const BUNDLES = {
+  "love-match": { title: "연애 + 궁합 묶음", items: ["love", "match"], price: 52900, line: "내 연애 흐름과 그 사람과의 궁합을 함께 열어요" },
+  "newyear-life": { title: "신년운세 + 인생사주 묶음", items: ["newyear", "life"], price: 59900, line: "2027년 열두 달과 10년 대운의 큰 물길을 함께 열어요" },
+} as const satisfies Record<string, { title: string; items: readonly ProductId[]; price: number; line: string }>;
+
+export type BundleId = keyof typeof BUNDLES;
+export type SellableId = ProductId | BundleId;
+
+/** 각 상품 결제 화면에 같이 보여 줄 묶음 */
+const BUNDLE_OF: Partial<Record<ProductId, BundleId>> = {
+  love: "love-match",
+  match: "love-match",
+  newyear: "newyear-life",
+  life: "newyear-life",
+};
+
+export function bundleFor(prod: string): BundleId | null {
+  return BUNDLE_OF[prod as ProductId] ?? null;
+}
+
+/** 묶음에 든 상품의 정가 합계 */
+export function listPriceOf(id: BundleId) {
+  return BUNDLES[id].items.reduce((sum, p) => sum + PRODUCTS[p].price, 0);
+}
+
+/** 할인율(%) — 소수점은 버려서 실제보다 크게 말하지 않아요 */
+export function discountOf(id: BundleId) {
+  return Math.floor((1 - BUNDLES[id].price / listPriceOf(id)) * 100);
+}
+
+/** 서버 결제 검증용: 상품이든 묶음이든 id 로 가격을 찾아요. 없는 id 면 null */
+export function priceOf(id: string): number | null {
+  if (Object.prototype.hasOwnProperty.call(PRODUCTS, id)) return PRODUCTS[id as ProductId].price;
+  if (Object.prototype.hasOwnProperty.call(BUNDLES, id)) return BUNDLES[id as BundleId].price;
+  return null;
+}
+
+/** 결제가 끝나면 열어 줄 상품 목록 (묶음이면 안에 든 상품 모두) */
+export function unlocksOf(id: string): ProductId[] {
+  if (Object.prototype.hasOwnProperty.call(BUNDLES, id)) return [...BUNDLES[id as BundleId].items];
+  if (Object.prototype.hasOwnProperty.call(PRODUCTS, id)) return [id as ProductId];
+  return [];
+}
