@@ -4,7 +4,7 @@
  *  2) 결제 화면 단품/묶음 선택 — 단품이 기본 선택, 묶음은 할인된 값으로 옆에 보여 줌
  * 추천 규칙은 src/lib/upsell.ts, 가격은 src/config/products.ts 에 있어요.
  */
-import { BUNDLES, PRODUCTS, bundleFor, discountOf, listPriceOf, type ProductId } from "@/config/products";
+import { BUNDLES, PRODUCTS, bundleFor, bundlesFor, discountOf, listPriceOf, type ProductId } from "@/config/products";
 import { ELEMENT_NAME, elementBalance } from "@/lib/saju";
 import { nextHeadline, recommendNext } from "@/lib/upsell";
 import { esc } from "./profile";
@@ -51,19 +51,27 @@ export function decorateNext(s: LegacyState) {
   }));
 }
 
-/** 결제 시트의 가격 칸. 묶음이 없으면 null (기존 화면 그대로) */
+/**
+ * 결제 시트의 가격 칸: 단품 / 2개 묶음(추천) / 3개 묶음. 묶음이 없으면 null (기존 화면 그대로)
+ * 줄 그은 값은 지어낸 정가가 아니라 "따로 살 때 합계"예요. 기본 선택은 단품이에요.
+ */
 export function payOptions(prod: string): string | null {
   const P = PRODUCTS[prod as ProductId];
-  const bid = bundleFor(prod);
-  if (!P || !bid) return null;
-  const B = BUNDLES[bid];
-  const others = B.items.filter((x) => x !== prod).map((x) => PRODUCTS[x].title).join(", ");
+  const bids = bundlesFor(prod);
+  if (!P || !bids.length) return null;
+  const pick = bundleFor(prod);
+  const plan = (id: string, title: string, sub: string, price: string, checked: boolean, tag = "") =>
+    `<label class="fx-plan"><input type="radio" name="fx-plan" value="${id}"${checked ? " checked" : ""}>` +
+    `<span class="fx-plan-txt"><b>${tag}${esc(title)}</b><small>${sub}</small></span>` +
+    `<span class="fx-plan-price">${price}</span></label>`;
   return `<div class="fx-plans" role="radiogroup" aria-label="결제할 풀이 고르기">` +
-    `<label class="fx-plan"><input type="radio" name="fx-plan" value="${prod}" checked>` +
-      `<span class="fx-plan-txt"><b>${esc(P.title)}만</b><small>11개 장 · 웹 + PDF</small></span>` +
-      `<span class="fx-plan-price"><b>${won(P.price)}</b></span></label>` +
-    `<label class="fx-plan"><input type="radio" name="fx-plan" value="${bid}">` +
-      `<span class="fx-plan-txt"><b>${esc(B.title)}</b><small>${esc(others)}도 함께 열려요 · ${esc(B.line)}</small></span>` +
-      `<span class="fx-plan-price"><s>${won(listPriceOf(bid))}</s><b>${won(B.price)}</b><em>${discountOf(bid)}% 할인</em></span></label>` +
+    plan(prod, `${P.title}만`, "11개 장 · 웹 + PDF", `<b>${won(P.price)}</b>`, true) +
+    bids.map((bid) => {
+      const B = BUNDLES[bid];
+      const others = B.items.filter((x) => x !== prod).map((x) => PRODUCTS[x].title).join(", ");
+      return plan(bid, B.title, `${esc(others)}도 함께 열려요 · ${esc(B.line)}`,
+        `<s aria-label="따로 사면 ${won(listPriceOf(bid))}">따로 ${won(listPriceOf(bid))}</s><b>${won(B.price)}</b><em>${discountOf(bid)}% 할인</em>`,
+        false, bid === pick ? `<span class="fx-plan-tag">추천</span>` : "");
+    }).join("") +
     `</div>`;
 }

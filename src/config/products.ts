@@ -18,21 +18,33 @@ export type ProductId = keyof typeof PRODUCTS;
 export const BUNDLES = {
   "love-match": { title: "연애 + 궁합 묶음", items: ["love", "match"], price: 52900, line: "내 연애 흐름과 그 사람과의 궁합을 함께 열어요" },
   "newyear-life": { title: "신년운세 + 인생사주 묶음", items: ["newyear", "life"], price: 59900, line: "2027년 열두 달과 10년 대운의 큰 물길을 함께 열어요" },
+  "love-match-newyear": { title: "연애 + 궁합 + 신년운세 묶음", items: ["love", "match", "newyear"], price: 74900, line: "내 연애, 그 사람과의 궁합, 2027년 열두 달까지 한 번에 열어요" },
+  "newyear-life-love": { title: "신년운세 + 인생사주 + 연애 묶음", items: ["newyear", "life", "love"], price: 79900, line: "올해의 날씨, 10년의 물길, 연애의 결까지 한 번에 열어요" },
 } as const satisfies Record<string, { title: string; items: readonly ProductId[]; price: number; line: string }>;
 
 export type BundleId = keyof typeof BUNDLES;
 export type SellableId = ProductId | BundleId;
 
-/** 각 상품 결제 화면에 같이 보여 줄 묶음 */
-const BUNDLE_OF: Partial<Record<ProductId, BundleId>> = {
-  love: "love-match",
-  match: "love-match",
-  newyear: "newyear-life",
-  life: "newyear-life",
+/**
+ * 각 상품 결제 화면에 같이 보여 줄 묶음 (2개 묶음 → 3개 묶음 순서).
+ * 결제 화면은 "단품 / 2개 묶음(추천) / 3개 묶음" 세 줄로 보여 줘요. 기본 선택은 단품이에요.
+ */
+const BUNDLES_OF: Partial<Record<ProductId, BundleId[]>> = {
+  love: ["love-match", "love-match-newyear"],
+  match: ["love-match", "love-match-newyear"],
+  newyear: ["newyear-life", "newyear-life-love"],
+  life: ["newyear-life", "newyear-life-love"],
 };
 
+/** 이 상품 결제 화면에 보여 줄 묶음 목록 (없으면 빈 배열) */
+export function bundlesFor(prod: string): BundleId[] {
+  if (!Object.prototype.hasOwnProperty.call(BUNDLES_OF, prod)) return [];
+  return [...(BUNDLES_OF[prod as ProductId] ?? [])];
+}
+
+/** 추천 표시를 붙일 묶음 (2개 묶음). 없으면 null */
 export function bundleFor(prod: string): BundleId | null {
-  return BUNDLE_OF[prod as ProductId] ?? null;
+  return bundlesFor(prod)[0] ?? null;
 }
 
 /** 묶음에 든 상품의 정가 합계 */

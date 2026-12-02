@@ -493,3 +493,28 @@ h1, h2, h3, .title, .view-title { font-family: var(--sans); letter-spacing: -.04
 .fx-plan-price b { font-size: 17px; color: var(--butter); }
 .fx-plan-price s { font-size: 12px; color: var(--text-3); }
 .fx-plan-price em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--cherry); }
+.fx-plan-tag { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  vertical-align: 2px; color: #fff; background: var(--cherry); }
+
+/* ---------------------------------------------------------------------
+   무료 미리보기 "살짝 보이는 칸" — 앞 칸은 보이고, 궁금한 칸만 블러
+   --------------------------------------------------------------------- */
+.fx-peek { margin: 30px 0 10px; padding: 24px 18px 20px; border-radius: 26px;
+  background: radial-gradient(120% 80% at 100% 0%, rgba(255,214,102,.10), transparent 60%), var(--glass); border: 1px solid var(--stroke); }
+.fx-peek-eyebrow { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--butter); }
+.fx-peek-lead { margin: 8px 0 16px; font-size: 15px; line-height: 1.65; color: var(--text-2); word-break: keep-all; }
+.fx-peek h3 { margin: 0 0 10px; font-size: 16px; font-weight: 700; color: var(--text); word-break: keep-all; }
+.fx-peek-card, .fx-peek-list { padding: 16px; border-radius: 20px; background: rgba(9,11,23,.55); border: 1px solid var(--stroke); }
+.fx-peek-list { margin-top: 10px; }
+.fx-peek-card dl { margin: 0; display: grid; gap: 10px; }
+.fx-peek-row { display: grid; gap: 4px; }
+.fx-peek-row dt { font-size: 12px; color: var(--text-3); }
+.fx-peek-row dd { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--text); word-break: keep-all; }
+.fx-peek-list ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.fx-peek-list li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; font-size: 14.5px; line-height: 1.6; color: var(--text-2); word-break: keep-all; }
+.fx-peek-no { font-size: 12px; font-weight: 700; color: var(--cherry); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.fx-peek-blur { filter: blur(5px); user-select: none; pointer-events: none; color: var(--text-3); }
+.fx-peek-lock { display: inline-flex; color: var(--text-3); }
+.fx-peek-foot { margin: 14px 0 12px; font-size: 13px; color: var(--text-3); text-align: center; word-break: keep-all; }
+.fx-peek-go { width: 100%; }
+.fx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

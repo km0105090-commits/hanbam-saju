@@ -1,10 +1,11 @@
 /**
  * 새 기능 연결점. 샘플 화면 스크립트(public/legacy/app.js)가 화면을 바꿀 때 window.HanbamFeatures 를 불러요.
  *  - show(view): 오늘의 운세(today) · 내 명식(chart) · 궁합(gunghap) · 인연(inyeon) · 한 가지 질문(one) 화면을 그림
- *  - result(state): 유료 풀이 무료 미리보기에 공유 카드 버튼과 "이어서 보면 좋은 풀이" 추천을 붙임
- *  - payOptions(prod): 결제 시트에 단품/묶음 선택 칸을 그림 (묶음이 없는 상품은 null)
+ *  - result(state): 유료 풀이 무료 미리보기에 "살짝 보이는 칸"(블러), 공유 카드 버튼과 "이어서 보면 좋은 풀이" 추천을 붙임
+ *  - payOptions(prod): 결제 시트에 단품 / 2개 묶음(추천) / 3개 묶음 선택 칸을 그림 (묶음이 없는 상품은 null)
  */
 import { decorateNext, payOptions } from "./crossSell";
+import { decoratePeek } from "./peek";
 import { setupScrollScene } from "./scrollScene";
 import { decorateResult, type LegacyState, renderChart, renderGunghap, renderInyeon, renderOne, renderToday } from "./views";
 
@@ -31,6 +32,8 @@ function show(view: string) {
 
 export function installFeatures() {
   const result = (s: LegacyState) => {
+    // 순서: 살짝 보이는 칸 → 공유 카드 버튼 → (잠긴 장) → 이어서 보면 좋은 풀이
+    try { decoratePeek(s); } catch (e) { console.error(e); }
     try { decorateResult(s); } catch (e) { console.error(e); }
     try { decorateNext(s); } catch (e) { console.error(e); }
   };
