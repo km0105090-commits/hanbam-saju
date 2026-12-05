@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./hanbam.css";
-import "./mz.css";
+import "./theme.css";
 
 export const metadata: Metadata = {
   title: "한밤사주",
@@ -11,7 +11,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0c0b1a",
+  themeColor: "#07112a",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -23,9 +23,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Brush+Script&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
         />
-        {/* MZ 테마 본문 글꼴: Pretendard (무료 공개 글꼴) */}
+        {/* 본문 글꼴: Pretendard (무료 공개 글꼴) */}
         <link
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"

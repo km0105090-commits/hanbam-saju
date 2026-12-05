@@ -5,7 +5,7 @@
   var IMG_HERO = "/media/hero.jpg", IMG_FACE = "/media/face.jpg";
   var VOX = { "hy_01_intro": "/media/hy_01_intro.mp3", "hy_02_thread": "/media/hy_02_thread.mp3", "hy_03_split": "/media/hy_03_split.mp3", "hy_04_eyes": "/media/hy_04_eyes.mp3", "hy_05_write": "/media/hy_05_write.mp3", "hy_r01a": "/media/hy_r01a.mp3", "hy_r01b": "/media/hy_r01b.mp3", "hy_r02a": "/media/hy_r02a.mp3", "hy_r02b": "/media/hy_r02b.mp3", "hy_r02c": "/media/hy_r02c.mp3", "hy_r03a": "/media/hy_r03a.mp3", "hy_r03b": "/media/hy_r03b.mp3", "hy_r04a": "/media/hy_r04a.mp3", "hy_r04b": "/media/hy_r04b.mp3", "hy_r04c": "/media/hy_r04c.mp3", "hy_r05b": "/media/hy_r05b.mp3", "hy_q01_name": "/media/hy_q01_name.mp3", "hy_q02_gender": "/media/hy_q02_gender.mp3", "hy_q03_birth": "/media/hy_q03_birth.mp3", "hy_q04_time": "/media/hy_q04_time.mp3", "hy_q05_pname_a": "/media/hy_q05_pname_a.mp3", "hy_q05_pname_b": "/media/hy_q05_pname_b.mp3", "hy_q06_pgender": "/media/hy_q06_pgender.mp3", "hy_q07_pbirth": "/media/hy_q07_pbirth.mp3", "hy_q08_ptime": "/media/hy_q08_ptime.mp3", "hy_q09_status_a": "/media/hy_q09_status_a.mp3", "hy_q09_status_b": "/media/hy_q09_status_b.mp3", "hy_q10_want": "/media/hy_q10_want.mp3", "hy_s1": "/media/hy_s1.mp3", "hy_s2": "/media/hy_s2.mp3", "hy_s3": "/media/hy_s3.mp3", "hy_s4": "/media/hy_s4.mp3", "hy_s5": "/media/hy_s5.mp3", "hy_res01": "/media/hy_res01.mp3", "hy_res02": "/media/hy_res02.mp3", "hy_res03": "/media/hy_res03.mp3", "hy_res04": "/media/hy_res04.mp3", "hy_res05": "/media/hy_res05.mp3", "hy_res06": "/media/hy_res06.mp3", "hy_b1": "/media/hy_b1.mp3", "hy_b2": "/media/hy_b2.mp3", "hy_b3": "/media/hy_b3.mp3", "hy_b4": "/media/hy_b4.mp3" };
   var VOXD = {"hy_01_intro":{"d":4.22,"s":[[0.0,0.7],[0.94,2.91],[3.15,4.14]]},"hy_02_thread":{"d":5.24,"s":[[0.03,1.8],[2.04,2.85],[3.09,4.31],[4.55,5.15]]},"hy_03_split":{"d":5.9,"s":[[0.03,2.46],[2.7,4.38],[4.62,5.0],[5.24,5.81]]},"hy_04_eyes":{"d":5.96,"s":[[0.03,1.23],[1.47,2.87],[3.11,3.68],[3.92,4.32],[4.56,5.87]]},"hy_05_write":{"d":4.68,"s":[[0.03,2.54],[2.78,3.33],[3.57,4.6]]},"hy_r01a":{"d":2.21,"s":[[0.03,0.55],[0.79,2.13]]},"hy_r01b":{"d":2.27,"s":[[0.03,0.37],[0.61,2.19]]},"hy_r02a":{"d":1.62,"s":[[0.03,0.91],[1.15,1.54]]},"hy_r02b":{"d":2.38,"s":[[0.03,2.3]]},"hy_r02c":{"d":2.38,"s":[[0.03,0.67],[0.91,2.3]]},"hy_r03a":{"d":1.93,"s":[[0.03,1.85]]},"hy_r03b":{"d":2.6,"s":[[0.03,0.69],[0.93,2.51]]},"hy_r04a":{"d":1.75,"s":[[0.03,0.54],[0.78,1.67]]},"hy_r04b":{"d":1.54,"s":[[0.03,1.45]]},"hy_r04c":{"d":1.47,"s":[[0.03,1.38]]},"hy_r05b":{"d":1.92,"s":[[0.03,0.7],[0.94,1.84]]},"hy_q01_name":{"d":3.05,"s":[[0.03,0.42],[0.66,1.62],[1.85,2.97]]},"hy_q02_gender":{"d":1.81,"s":[[0.03,0.91],[1.15,1.73]]},"hy_q03_birth":{"d":3.45,"s":[[0.03,1.15],[1.39,3.37]]},"hy_q04_time":{"d":3.84,"s":[[0.03,1.73],[1.97,2.53],[2.77,3.75]]},"hy_q05_pname_a":{"d":3.32,"s":[[0.03,0.42],[0.66,2.15],[2.38,3.23]]},"hy_q05_pname_b":{"d":4.78,"s":[[0.03,0.65],[0.89,1.85],[2.09,3.6],[3.84,4.69]]},"hy_q06_pgender":{"d":3.36,"s":[[0.03,0.5],[0.74,2.11],[2.35,3.27]]},"hy_q07_pbirth":{"d":2.72,"s":[[0.03,0.91],[1.15,2.63]]},"hy_q08_ptime":{"d":5.79,"s":[[0.03,0.9],[1.14,2.57],[2.81,4.13],[4.37,5.71]]},"hy_q09_status_a":{"d":4.5,"s":[[0.03,0.44],[0.68,2.5],[2.74,3.2],[3.44,4.41]]},"hy_q09_status_b":{"d":4.04,"s":[[0.03,1.0],[1.24,2.05],[2.29,2.74],[2.98,3.96]]},"hy_q10_want":{"d":2.45,"s":[[0.03,0.79],[1.03,2.37]]},"hy_s1":{"d":2.05,"s":[[0.03,1.97]]},"hy_s2":{"d":3.13,"s":[[0.03,1.56],[1.79,2.39],[2.63,3.04]]},"hy_s3":{"d":2.66,"s":[[0.03,0.83],[1.07,2.57]]},"hy_s4":{"d":2.29,"s":[[0.03,2.21]]},"hy_s5":{"d":3.12,"s":[[0.03,2.09],[2.32,3.03]]},"hy_res01":{"d":4.67,"s":[[0.03,0.68],[0.92,2.65],[2.89,3.55],[3.79,4.58]]},"hy_res02":{"d":8.16,"s":[[0.03,2.28],[2.52,4.75],[4.99,6.94],[7.18,8.08]]},"hy_res03":{"d":6.68,"s":[[0.03,2.45],[2.69,3.61],[3.85,6.59]]},"hy_res04":{"d":5.69,"s":[[0.03,2.57],[2.81,5.61]]},"hy_res05":{"d":2.05,"s":[[0.03,1.97]]},"hy_res06":{"d":7.0,"s":[[0.03,1.33],[1.57,3.42],[3.66,5.39],[5.63,6.91]]},"hy_b1":{"d":1.09,"s":[[0.03,1.0]]},"hy_b2":{"d":1.42,"s":[[0.03,1.33]]},"hy_b3":{"d":1.83,"s":[[0.03,0.48],[0.72,1.74]]},"hy_b4":{"d":1.57,"s":[[0.03,1.57]]}};
-  var IMG = { "/media/life-hero.jpg": "/media/life-hero.jpg", "/media/life-face.jpg": "/media/life-face.jpg", "/media/l-map.jpg": "/media/l-map.jpg", "/media/l-river.jpg": "/media/l-river.jpg", "/media/l-scroll.jpg": "/media/l-scroll.jpg", "/media/m-hero.jpg": "/media/m-hero.jpg", "/media/m-hero-c.jpg": "/media/m-hero-c.jpg", "/media/m-face.jpg": "/media/m-face.jpg", "/media/m-hold.jpg": "/media/m-hold.jpg", "/media/m-split.jpg": "/media/m-split.jpg", "/media/m-eyes.jpg": "/media/m-eyes.jpg", "/media/m-eyes-c.jpg": "/media/m-eyes-c.jpg", "/media/m-write.jpg": "/media/m-write.jpg", "/media/m-porch.jpg": "/media/m-porch.jpg", "/media/m-letter.jpg": "/media/m-letter.jpg", "/media/n-hero.jpg": "/media/n-hero.jpg", "/media/n-face.jpg": "/media/n-face.jpg", "/media/n-stars.jpg": "/media/n-stars.jpg", "/media/n-letters.jpg": "/media/n-letters.jpg", "/media/n-gaze.jpg": "/media/n-gaze.jpg", "/media/n-desk.jpg": "/media/n-desk.jpg", "/media/n-letter.jpg": "/media/n-letter.jpg" };
+  var IMG = { "/media/life-hero.jpg": "/media/life-hero.jpg", "/media/life-face.jpg": "/media/life-face.jpg", "/media/l-map.jpg": "/media/l-map.jpg", "/media/l-river.jpg": "/media/l-river.jpg", "/media/l-scroll.jpg": "/media/l-scroll.jpg", "/media/m-hero.jpg": "/media/m-hero.jpg", "/media/m-hero-c.jpg": "/media/m-hero-c.jpg", "/media/m-face.jpg": "/media/m-face.jpg", "/media/m-hold.jpg": "/media/m-hold.jpg", "/media/m-split.jpg": "/media/m-split.jpg", "/media/m-eyes.jpg": "/media/m-eyes.jpg", "/media/m-eyes.jpg": "/media/m-eyes.jpg", "/media/m-eyes-c.jpg": "/media/m-eyes-c.jpg", "/media/m-write.jpg": "/media/m-write.jpg", "/media/m-porch.jpg": "/media/m-porch.jpg", "/media/m-letter.jpg": "/media/m-letter.jpg", "/media/n-hero.jpg": "/media/n-hero.jpg", "/media/n-face.jpg": "/media/n-face.jpg", "/media/n-stars.jpg": "/media/n-stars.jpg", "/media/n-letters.jpg": "/media/n-letters.jpg", "/media/n-gaze.jpg": "/media/n-gaze.jpg", "/media/n-desk.jpg": "/media/n-desk.jpg", "/media/n-letter.jpg": "/media/n-letter.jpg" };
   document.getElementById("heroImg").src = IMG_HERO;
   document.querySelectorAll(".scene-line img").forEach(function (im) { im.src = IMG_FACE; });
   function iga(w) { var c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c < 11172 && c % 28 ? "이" : "가"); }
@@ -1252,14 +1252,14 @@
     [P.hour, P.day, P.month, P.year].forEach(function (p) { if (p) { cnt[ST_EL[p[0]]]++; cnt[BR_EL[p[1]]]++; } });
     var mn = Math.min.apply(null, cnt), wk = cnt.indexOf(mn), rel = mod(wk - me, 5);
     var why = o.why || ('일간이 <b>' + ST_KO[P.day[0]] + EL_KO[me] + '(' + ST[P.day[0]] + ')</b>, ' + DAY[P.day[0]].img + '이고, 여덟 글자에 <b>' + EL_NM[wk] + '(' + EL_HZ[wk] + ')</b> 기운이 ' + (mn === 0 ? '하나도 없어요' : '가장 적어요') + '. 그래서 ' + WEAK_MEAN[rel] + '.');
-    var fog = '<p class="sh-mask">그건 여덟 글자 중 <span class="hid">○○ 기운</span>이 그 달의 <span class="hid">○○</span>와 부딪히는 자리라서 그래. 그때 먼저 해 두면 좋은 건 <span class="hid">○○○○</span>이고…</p>';
+    var fog = '<p class="sh-mask">그건 여덟 글자 중 <span class="hid">○○ 기운</span>이 그 달의 <span class="hid">○○</span>와 부딪히는 자리라서 그래요. 그때 먼저 해 두면 좋은 건 <span class="hid">○○○○</span>이고…</p>';
     return '<div class="sharp">' +
       '<p class="sh-kick">' + o.name + '님의 여덟 글자를 먼저 읽어 봤어요</p>' +
       '<p class="sh-hook">' + o.name + '님은, ' + HOOK[P.day[0]] + '</p>' +
       '<p class="sh-why"><span>왜 그런지</span>' + why + '</p>' +
       '<p class="sh-ans"><span>' + o.qLabel + '</span>' + o.answer + '</p>' +
       '<div class="sh-cut"><p>' + o.cliff + '<span class="cut">…</span></p>' + fog + '</div>' +
-      '<button class="btn sh-go" type="button" data-unlock>🔓 가린 단어까지 이어서 읽기</button>' +
+      '<button class="btn sh-go" type="button" data-unlock>가려진 부분까지 이어서 읽기</button>' +
       '<p class="sh-note">아래 세 장은 무료로 먼저 보여 드려요</p></div>';
   }
   function renderResult(s) {
@@ -1371,7 +1371,11 @@
       [10, "“" + esc(s.want) + "”에 대한 한결의 답", name + "님, 이 질문은 가장 공들여 읽었습니다.", '<p>지금 흐름에서 가장 가능성이 큰 방향과, 그 흐름을 당신 쪽으로 당겨 오는 방법을 이야기하죠. 날짜를 못 박기보다 언제, 어디서, 어떤 마음일 때가 좋은지 짚어 드리겠습니다.</p>']
     ];
     var locked = '<div class="locked-wrap">' + L.map(function (l, i) {
-      var card = i === 1 ? '<div class="unlock-card"><div class="lock-ic">' + LOCK_SVG + '</div><b style="font-family:var(--f-display);font-size:17px">나머지 7개 장이 기다리고 있어요</b><p>' + (LIFE ? '성격과 그릇, 일과 재물, 10년 대운, 계절별 조언, 그리고 고른 질문에 대한 답까지' : '성격, 연애 흐름, 10년 운, 시기별 조언, 그리고 고른 질문에 대한 답까지') + '</p><span class="price">' + PR().price + '</span><button class="btn" type="button" data-unlock style="width:100%">전체 풀이 열기</button></div>' : "";
+      var card = i === 1 ? '<div class="unlock-card cw-price"><div class="cw-price-top"><small>' + PR().who + '의</small><b>' + PR().title.replace("2027 ", "") + '</b></div>' +
+        '<h4>' + PR().title + ' 전체 풀이</h4><ul class="cw-check">' + PR().toc.map(function (t) { return '<li>' + t[1] + '</li>'; }).join("") + '</ul>' +
+        '<img class="cw-price-face" src="' + PR().hero + '" alt="">' +
+        '<div class="cw-price-row"><span>전체 풀이 복채</span><b>' + PR().price + '</b></div>' +
+        '<button class="btn" type="button" data-unlock style="width:100%">전체 풀이 열기</button></div>' : "";
       if (l[0] === 10) card += teaseC;
       return card + '<div class="locked-sec"><div class="r-sec-head"><h3>' + l[1] + '</h3><span class="badge lock">' + LOCK_SVG + String(l[0]).padStart(2, "0") + '</span></div><p class="first' + (l[0] === 6 ? ' tease-line' : '') + '">' + l[2] + '</p><div class="blur" aria-hidden="true">' + l[3] + '</div></div>';
     }).join("") + '</div>';
@@ -1575,42 +1579,39 @@
     var tiers = [[id, [id], PNUM(id)]].concat(bs).map(function (t, i) {
       var sum = t[1].reduce(function (a, k) { return a + PNUM(k); }, 0), off = Math.round((1 - t[2] / sum) * 100);
       var names = t[1].map(function (k) { return PRODS[k].title; }).join(" + ");
-      var perk = i === 0 ? "11개 장 · 웹 + PDF" : i === 1 ? "🎧 목소리 마무리 편지 포함" : "🎧 목소리 편지 + 💬 질문 1개 무료";
-      return '<label class="tier' + (i === 1 ? " pick" : "") + '"><input type="radio" name="tier" value="' + t[0] + '" data-amt="' + t[2] + '"' + (i === 1 ? " checked" : "") + '>' +
-        (i === 1 ? '<span class="tier-flag">추천</span>' : '') +
-        '<span class="tier-main"><b>' + ["딱 이것만", "같이 보면 더 정확해", "끝까지 다 볼래"][i] + '</b><span>' + names + '</span><span class="tier-perk">' + perk + '</span></span>' +
-        '<span class="tier-price">' + (off > 0 ? '<s>' + WON(sum) + '</s><em>' + off + '%</em>' : '') + '<b>' + WON(t[2]) + '</b></span></label>';
+      var perk = i === 0 ? "11개 장 · 웹 + PDF" : "같이 보면 겹치는 부분까지 이어서 풀어 드려요";
+      return '<label class="tier"><input type="radio" name="tier" value="' + t[0] + '" data-amt="' + t[2] + '"' + (i === 0 ? " checked" : "") + '>' +
+        '<span class="tier-main"><b>' + (i === 1 ? '<span class="tier-flag">추천</span>' : '') + (i === 0 ? PRODS[id].who + '의 ' + PRODS[id].title : i === 1 ? names : names.split(" + ").length + '개 한 번에 · 깊이 보기') + '</b><span>' + (i === 2 ? names : perk) + '</span></span>' +
+        '<span class="tier-price">' + (off > 0 ? '<span><em>' + off + '%</em> <s>' + WON(sum) + '</s></span>' : '') + '<b>' + WON(t[2]) + '</b></span></label>';
     }).join("");
     var back = document.createElement("div");
     back.className = "sheet-back";
-    back.innerHTML = '<div class="sheet pad mz-sheet" role="dialog" aria-modal="true" aria-label="이어서 읽기"><div class="grab"></div>' +
-      '<h2 style="font-size:20px">끊긴 데서 이어 읽을래?</h2><p class="mz-sheet-sub">하나만 봐도 되고, 같이 보면 겹치는 부분까지 이어서 풀어 줘.</p>' +
+    back.innerHTML = '<div class="sheet pad cw-sheet" role="dialog" aria-modal="true" aria-label="결제하기"><div class="grab"></div>' +
+      '<h2>결제하기</h2>' +
+      '<div class="cw-sheet-hero"><img src="' + PRODS[id].hero + '" alt=""><span><small>' + PRODS[id].who + '의</small><b>' + PRODS[id].title.replace("2027 ", "") + '</b></span></div>' +
       '<div class="tiers">' + tiers + '</div>' +
-      '<div class="mz-field"><label for="ph">결과 받을 휴대폰 번호</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">' +
-        '<span>가입 없이 이 번호로 결과 링크를 보내 줘. 나중에 [내 리포트]에서 이 번호로 다시 볼 수 있어.</span></div>' +
-      '<div class="paym" role="radiogroup" aria-label="결제 수단">' + ["카카오페이", "네이버페이", "토스페이", "카드"].map(function (m, i) {
-        return '<label><input type="radio" name="paym"' + (i === 0 ? " checked" : "") + '><span>' + m + '</span></label>'; }).join("") + '</div>' +
+      '<div class="cw-field"><label>휴대폰 번호</label><span>결과 링크와 안내 문자를 보내 드려요. 가입 없이 이 번호로 다시 볼 수 있어요.</span>' +
+        '<div class="cw-ph"><input id="ph1" inputmode="numeric" maxlength="3" value="010" aria-label="휴대폰 앞자리"><input id="ph2" inputmode="numeric" maxlength="4" aria-label="휴대폰 가운데"><input id="ph3" inputmode="numeric" maxlength="4" aria-label="휴대폰 끝자리"></div></div>' +
+      '<div class="cw-field"><label>결제수단</label><div class="paym" role="radiogroup" aria-label="결제 수단">' + ["카카오페이", "네이버페이", "토스페이", "카드·계좌이체"].map(function (m, i) {
+        return '<label><input type="radio" name="paym"' + (i === 0 ? " checked" : "") + '><span>' + m + '</span></label>'; }).join("") + '</div></div>' +
       '<div class="agree"><label class="all"><input type="checkbox" id="ag-all"><span>아래 내용에 모두 동의해요</span></label>' +
       '<label><input type="checkbox" class="ag"><span>[필수] 이용약관에 동의해요</span></label>' +
       '<label><input type="checkbox" class="ag"><span>[필수] 개인정보 수집·이용(생년월일시, 휴대폰 번호)에 동의해요</span></label>' +
       '<label><input type="checkbox" class="ag"><span>[필수] 디지털 콘텐츠라 풀이 제공이 시작되면 청약철회가 제한된다는 점을 확인했어요</span></label></div>' +
       '<button class="btn" type="button" id="payBtn" disabled>결제하기</button>' +
-      '<p class="sheet-msg" id="sheetMsg" hidden>샘플 화면이라 여기까지만 보여 줘. 실제 사이트에서는 토스 결제창이 열리고, 나머지 장이 한 장씩 채워져.</p>' +
-      '<button class="skip" type="button" id="closeSheet">다음에 볼게</button></div>';
+      '<p class="sheet-msg" id="sheetMsg" hidden>샘플 화면이라 여기까지만 보여 드려요. 실제 사이트에서는 토스 결제창이 열리고, 나머지 장이 한 장씩 채워져요.</p>' +
+      '<button class="skip" type="button" id="closeSheet">닫기</button></div>';
     document.body.appendChild(back);
-    var all = back.querySelector("#ag-all"), ags = back.querySelectorAll(".ag"), pay = back.querySelector("#payBtn"), ph = back.querySelector("#ph");
+    var all = back.querySelector("#ag-all"), ags = back.querySelectorAll(".ag"), pay = back.querySelector("#payBtn"), phs = back.querySelectorAll(".cw-ph input");
     function amt() { var r = back.querySelector('input[name="tier"]:checked'); return Number(r.dataset.amt); }
     function sync() {
       var ok = Array.prototype.every.call(ags, function (a) { return a.checked; });
-      all.checked = ok; pay.disabled = !ok || ph.value.replace(/\D/g, "").length < 10;
-      pay.textContent = WON(amt()) + " 결제하고 이어 읽기";
+      var digits = Array.prototype.map.call(phs, function (x) { return x.value; }).join("").replace(/\D/g, "");
+      all.checked = ok; pay.disabled = !ok || digits.length < 10;
+      pay.textContent = WON(amt()) + " 결제하기";
       back.querySelectorAll(".tier").forEach(function (t) { t.classList.toggle("on", t.querySelector("input").checked); });
     }
-    ph.addEventListener("input", function () {
-      var d = ph.value.replace(/\D/g, "").slice(0, 11);
-      ph.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + "-" + d.slice(3) : d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
-      sync();
-    });
+    phs.forEach(function (x, k) { x.addEventListener("input", function () { x.value = x.value.replace(/\D/g, ""); if (x.value.length >= x.maxLength && phs[k + 1]) phs[k + 1].focus(); sync(); }); });
     back.querySelectorAll('input[name="tier"]').forEach(function (r) { r.addEventListener("change", sync); });
     all.addEventListener("change", function () { ags.forEach(function (a) { a.checked = all.checked; }); sync(); });
     ags.forEach(function (a) { a.addEventListener("change", sync); });
@@ -1625,13 +1626,14 @@
 
   /* ---------- 사이트: 상품 목록, 메뉴, 탭 ---------- */
   var PRODUCTS = [
-    { id: "match", cat: "match", title: "궁합사주", who: "달래", role: "궁합", hook: "그 사람이랑 나, 진짜 맞는 거 맞아?", sub: "둘 사이 어디서 끌리고 어디서 엇갈리는지", price: "34,900원", img: "/media/m-hold.jpg", badge: "🔥 인기", voice: true, live: true },
-    { id: "love", cat: "love", title: "연애사주", who: "한결", role: "연애", hook: "내 인연, 2027년 몇 월에 와?", sub: "인연이 가까워지는 달과 내 연애 패턴", price: "29,900원", img: "/media/s-thread.jpg", badge: "💘 연애 1순위", live: true },
-    { id: "newyear", cat: "newyear", title: "2027 신년운세", who: "연지", role: "신년", hook: "2027년, 내 해야 아니야?", sub: "정미년 열두 달 흐름을 편지로", price: "29,900원", img: "/media/n-letters.jpg", badge: "NEW", live: true },
-    { id: "life", cat: "life", title: "인생사주", who: "백운 선생", role: "인생", hook: "나 언제 풀리는데?", sub: "타고난 그릇과 10년마다 바뀌는 대운", price: "44,900원", img: "/media/l-map.jpg", badge: "📜 평생 소장", live: true },
-    { id: "reunion", cat: "reunion", title: "재회사주", who: "달래", role: "재회", hook: "걔, 다시 연락 올까?", sub: "다시 이어질지, 놓아줄지 같이 봐 줄게", img: "/media/m-split.jpg" },
-    { id: "fact", cat: "fact", title: "팩폭사주", role: "팩폭", hook: "듣기 싫어도 맞는 말 해 줄게", sub: "내 사주가 숨겨 온 진짜 모습", glyph: "直" }
+    { id: "match", cat: "match", title: "궁합사주", who: "달래", sub: "두 사람 사이, 어디서 끌리고 어디서 엇갈리는지", price: "34,900원", img: "/media/m-hold.jpg", badge: "BEST", live: true },
+    { id: "love", cat: "love", title: "연애사주", who: "한결", sub: "2027년 인연이 가까워지는 달과 나의 연애 결", price: "29,900원", img: "/media/s-thread.jpg", badge: "인기", live: true },
+    { id: "newyear", cat: "newyear", title: "2027 신년운세", who: "연지", sub: "정미년 열두 달, 봉인해 둔 편지를 열어 드려요", price: "29,900원", img: "/media/n-letters.jpg", badge: "NEW", live: true },
+    { id: "life", cat: "life", title: "인생사주", who: "백운 선생", sub: "타고난 그릇과 10년마다 바뀌는 대운의 물길", price: "44,900원", img: "/media/l-map.jpg", live: true },
+    { id: "reunion", cat: "reunion", title: "재회사주", who: "달래", sub: "다시 이어질지, 놓아줄지 함께 봐 드려요", img: "/media/m-split.jpg" },
+    { id: "fact", cat: "love", title: "팩폭사주", who: "", sub: "듣기 싫어도 맞는 말, 내 사주가 숨겨 온 모습", img: "/media/m-eyes.jpg" }
   ];
+
 
   var IMG_SITE = { "/media/s-thread.jpg": "/media/s-thread.jpg", "/media/m-split.jpg": "/media/m-split.jpg", "/media/m-hero.jpg": "/media/m-hero.jpg", "/media/n-letters.jpg": IMG["/media/n-letters.jpg"], "/media/l-map.jpg": IMG["/media/l-map.jpg"], "/media/m-hold.jpg": IMG["/media/m-hold.jpg"] };
   var toastT = null;
@@ -1639,34 +1641,65 @@
   function renderCards(cat) {
     var list = PRODUCTS.filter(function (p) { return cat === "all" || p.cat === cat; });
     document.getElementById("cards").innerHTML = list.map(function (p) {
-      var thumb = p.img ? '<img src="' + IMG_SITE[p.img] + '" alt="">' : '<span class="glyph-big">' + p.glyph + '</span>';
-      return '<button type="button" class="pcard mzc' + (p.live ? "" : " soon") + '" data-prod="' + p.id + '">' +
-        '<span class="thumb">' + thumb +
-          (p.live ? (p.badge ? '<span class="mzc-badge">' + p.badge + '</span>' : '') : '<span class="mzc-badge soon">곧 열려</span>') +
-          (p.voice ? '<span class="mzc-voice" aria-label="목소리 풀이">🎧</span>' : '') +
-          '<span class="mzc-who">' + (p.who ? p.who + ' · ' : '') + p.role + '</span></span>' +
-        '<span class="txt"><b>' + p.hook + '</b><span class="sub">' + p.title + ' · ' + p.sub + '</span>' +
-          '<span class="price">' + (p.live ? p.price + '<span class="mzc-free">첫 문장 무료</span>' : '알림 받기') + '</span></span></button>';
+      return '<button type="button" class="pcard cwc' + (p.live ? "" : " soon") + '" data-prod="' + p.id + '">' +
+        '<span class="thumb"><img src="' + IMG_SITE[p.img] + '" alt="">' +
+          (p.live ? (p.badge ? '<span class="cwc-badge">' + p.badge + '</span>' : '') : '<span class="cwc-badge soon">준비 중</span>') +
+          '<span class="cwc-name">' + (p.who ? "<small>" + p.who + "의</small>" : "") + '<b>' + p.title.replace("2027 ", "") + '</b></span></span>' +
+        '<span class="txt"><span class="sub">' + p.sub + '</span>' +
+          '<span class="price">' + (p.live ? p.price : '곧 열려요') + '</span></span></button>';
     }).join("");
-    document.querySelectorAll("[data-prod]").forEach(function (b) { b.addEventListener("click", function () { openProduct(b.dataset.prod); }); });
+    document.querySelectorAll("#cards [data-prod]").forEach(function (b) { b.addEventListener("click", function () { openProduct(b.dataset.prod); }); });
   }
-  /* 고민 문장 칩 → 해당 풀이로 */
-  document.querySelectorAll("[data-worry]").forEach(function (b) { b.addEventListener("click", function () { openProduct(b.dataset.worry); }); });
-  /* 새벽 모드: 밤 11시~새벽 4시엔 인사말이 바뀜 */
+  /* 첫 화면: 캐릭터 전체 화면 슬라이드 + 버튼 하나 */
   (function () {
-    var h = new Date().getHours(), late = h >= 23 || h < 4, g = document.getElementById("mzGreet"), lv = document.getElementById("mzLive");
-    if (g) g.textContent = late ? "아직 안 자? 🌙" : h < 18 ? "오늘 밤, 뭐가 제일 궁금해?" : "밤이 오는 중 🌙";
-    if (lv) lv.textContent = late ? "새벽 모드" : "오늘 밤 열림";
-    document.documentElement.classList.toggle("mz-late", late);
+    var hero = document.getElementById("cwHero"); if (!hero) return;
+    var S = [
+      ["match", "달래의", "궁합사주", "“ 누구를 떠올리며 왔는지, 이미 알아요 ”", "그 사람과 나, 바로 확인하기"],
+      ["love", "한결의", "연애사주", "“ 2027년, 인연이 머무는 달은 따로 있어요 ”", "내 인연의 달 바로 확인하기"],
+      ["newyear", "연지의", "신년운세", "“ 당신의 열두 달, 이미 다 읽어 두었어요 ”", "2027년 내 운세 바로 보기"],
+      ["life", "백운 선생의", "인생사주", "“ 여덟 글자에 새겨진 평생의 물길 ”", "내 사주팔자 바로 확인하기"]
+    ];
+    var slides = hero.querySelectorAll(".cw-slide"), dots = hero.querySelectorAll(".cw-dots button"), i = 0, timer = null;
+    var who = document.getElementById("cwWho"), ttl = document.getElementById("cwTitle"), qt = document.getElementById("cwQuote"), cta = document.getElementById("cwCta");
+    function set(n) {
+      i = (n + S.length) % S.length;
+      slides.forEach(function (el, k) { el.classList.toggle("on", k === i); });
+      dots.forEach(function (d, k) { d.setAttribute("aria-selected", k === i); });
+      var t = hero.querySelector(".cw-hero-txt"); t.classList.remove("in"); void t.offsetWidth; t.classList.add("in");
+      who.textContent = S[i][1]; ttl.textContent = S[i][2]; qt.textContent = S[i][3]; cta.textContent = S[i][4];
+    }
+    function auto() { clearInterval(timer); if (!reduce) timer = setInterval(function () { if (!document.getElementById("v-home").hidden) set(i + 1); }, 5200); }
+    dots.forEach(function (d, k) { d.addEventListener("click", function () { set(k); auto(); }); });
+    cta.addEventListener("click", function () { openProduct(S[i][0]); });
+    var x0 = null;
+    hero.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { set(i + (dx < 0 ? 1 : -1)); auto(); } x0 = null; });
+    set(0); auto();
+    /* 별 반짝임 + 별똥별 */
+    var cv = document.getElementById("cwStars"), cx = cv.getContext("2d"), st = [], W = 0, H = 0, shoot = null;
+    function size() { var r = window.devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
+      st = []; for (var k = 0; k < 70; k++) st.push([Math.random() * W, Math.random() * H * .6, Math.random() * 1.3 + .3, Math.random() * 6.28]); }
+    function draw(t) {
+      if (!document.getElementById("v-home").hidden) {
+        cx.clearRect(0, 0, W, H);
+        st.forEach(function (s0) { var a = .35 + .65 * Math.abs(Math.sin(t / 900 + s0[3])); cx.fillStyle = "rgba(220,232,255," + a + ")"; cx.beginPath(); cx.arc(s0[0], s0[1], s0[2], 0, 6.28); cx.fill(); });
+        if (!shoot && Math.random() < .006) shoot = { x: Math.random() * W * .8 + W * .2, y: Math.random() * H * .25, l: 0 };
+        if (shoot) { shoot.l += 1; var len = 90, px = shoot.x - shoot.l * 7, py = shoot.y + shoot.l * 3.2;
+          var g = cx.createLinearGradient(px, py, px + len, py - len * .45); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)");
+          cx.strokeStyle = g; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(px, py); cx.lineTo(px + len, py - len * .45); cx.stroke(); if (shoot.l > 40) shoot = null; }
+      }
+      requestAnimationFrame(draw);
+    }
+    size(); window.addEventListener("resize", size); if (!reduce) requestAnimationFrame(draw); else draw(0);
   })();
-  function openProduct(id) { if (PRODS[id]) go(id); else toast(id === "reunion" ? "재회사주는 달래가 준비 중이야. 곧 열릴게!" : "준비 중인 풀이야. 곧 열릴게!"); }
+  function openProduct(id) { if (PRODS[id]) go(id); else toast(id === "reunion" ? "재회사주는 달래가 준비 중이에요. 곧 열려요." : "준비 중인 풀이예요. 곧 열려요."); }
   document.querySelectorAll("[data-cat]").forEach(function (b) { b.addEventListener("click", function () {
     document.querySelectorAll("[data-cat]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); renderCards(b.dataset.cat);
   }); });
   document.querySelectorAll("[data-src2]").forEach(function (im) { im.src = IMG_SITE[im.dataset.src2]; });
   renderCards("all");
   document.getElementById("drawerProducts").innerHTML = PRODUCTS.map(function (p) {
-    return '<li><button type="button" data-dprod="' + p.id + '">' + p.title + (p.live ? "" : "<span>준비 중</span>") + '</button></li>'; }).join("");
+    return '<li><button type="button" data-dprod="' + p.id + '">' + (p.who ? p.who + "의 " : "") + p.title + (p.live ? "" : "<span>준비 중</span>") + '</button></li>'; }).join("");
   var drawer = document.getElementById("drawer");
   function closeDrawer() { drawer.hidden = true; }
   document.querySelectorAll("[data-menu]").forEach(function (b) { b.addEventListener("click", function () { drawer.hidden = false; }); });
@@ -1697,9 +1730,9 @@
       body.innerHTML = '<div class="tab-pad"><button class="rep" type="button" data-go2="result"><img src="' + IMG_SITE[(PRODS[sv.prod] || PRODS.love).thumb] + '" alt=""><span><b>' + esc(sv.name) + '님의 ' + (PRODS[sv.prod] || PRODS.love).title + '</b><span>무료 미리보기 · 1~3장 열림 · 7개 장 잠김</span></span></button>' +
         '<p class="note">로그인하면 다른 기기에서도 리포트를 볼 수 있어요.</p></div>';
     } else {
-      body.innerHTML = '<div class="empty"><b>아직 받은 풀이가 없어</b><span>풀이를 받으면 여기에 차곡차곡 모여.</span><button class="btn" type="button" data-go2="match">달래한테 물어보러 가기</button></div>';
+      body.innerHTML = '<div class="empty"><b>아직 받은 풀이가 없어요</b><span>풀이를 받으면 여기에 차곡차곡 모여요.</span><button class="btn" type="button" data-go2="match">달래의 궁합사주 보러 가기</button></div>';
     }
-    body.insertAdjacentHTML("beforeend", '<div class="tab-pad"><div class="mz-rv"><b>📱 전에 본 풀이, 번호로 다시 보기</b><span>결제할 때 적은 휴대폰 번호만 있으면 돼. 가입 필요 없어.</span>' +
+    body.insertAdjacentHTML("beforeend", '<div class="tab-pad"><div class="mz-rv"><b>전화번호로 다시 보기</b><span>결제할 때 적은 휴대폰 번호만 있으면 돼요. 가입은 필요 없어요.</span>' +
       '<div class="mz-rv-row"><input type="tel" inputmode="numeric" placeholder="010-0000-0000" aria-label="휴대폰 번호"><button type="button" class="btn" data-soon3>인증번호 받기</button></div></div></div>');
     body.querySelectorAll("[data-soon3]").forEach(function (b) { b.addEventListener("click", soonToast); });
     body.querySelectorAll("[data-go2]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.go2); }); });
