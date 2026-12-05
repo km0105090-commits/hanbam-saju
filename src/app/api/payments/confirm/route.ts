@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { PRODUCTS, type ProductId } from "@/config/products";
+import { priceOf } from "@/config/products";
 
 /**
  * 토스페이먼츠 결제 승인 (아직 화면과 연결 전인 뼈대)
@@ -17,10 +17,10 @@ export async function POST(req: Request) {
     paymentKey: string;
     orderId: string;
     amount: number;
-    productId: ProductId;
+    productId: string; // 단품(love 등) 또는 묶음(love-2 등)
   };
-  const product = PRODUCTS[productId];
-  if (!product || product.price !== amount) {
+  const price = priceOf(productId);
+  if (price === null || price !== amount) {
     return NextResponse.json({ error: "결제 금액이 상품 가격과 달라요." }, { status: 400 });
   }
   const res = await fetch("https://api.tosspayments.com/v1/payments/confirm", {

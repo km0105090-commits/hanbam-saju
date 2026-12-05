@@ -1252,14 +1252,14 @@
     [P.hour, P.day, P.month, P.year].forEach(function (p) { if (p) { cnt[ST_EL[p[0]]]++; cnt[BR_EL[p[1]]]++; } });
     var mn = Math.min.apply(null, cnt), wk = cnt.indexOf(mn), rel = mod(wk - me, 5);
     var why = o.why || ('일간이 <b>' + ST_KO[P.day[0]] + EL_KO[me] + '(' + ST[P.day[0]] + ')</b>, ' + DAY[P.day[0]].img + '이고, 여덟 글자에 <b>' + EL_NM[wk] + '(' + EL_HZ[wk] + ')</b> 기운이 ' + (mn === 0 ? '하나도 없어요' : '가장 적어요') + '. 그래서 ' + WEAK_MEAN[rel] + '.');
-    var fog = '<div class="sh-fog" aria-hidden="true"><p>이 부분은 전체 풀이에서 여덟 글자를 하나씩 짚으며 이어서 설명해 드려요. 그 시기에 어떤 흐름이 오는지</p><p>그리고 그때 무엇을 먼저 해 두면 좋은지까지 함께 정리되어 있어요. 앞의 내용과 이어서</p></div>';
+    var fog = '<p class="sh-mask">그건 여덟 글자 중 <span class="hid">○○ 기운</span>이 그 달의 <span class="hid">○○</span>와 부딪히는 자리라서 그래. 그때 먼저 해 두면 좋은 건 <span class="hid">○○○○</span>이고…</p>';
     return '<div class="sharp">' +
       '<p class="sh-kick">' + o.name + '님의 여덟 글자를 먼저 읽어 봤어요</p>' +
       '<p class="sh-hook">' + o.name + '님은, ' + HOOK[P.day[0]] + '</p>' +
       '<p class="sh-why"><span>왜 그런지</span>' + why + '</p>' +
       '<p class="sh-ans"><span>' + o.qLabel + '</span>' + o.answer + '</p>' +
       '<div class="sh-cut"><p>' + o.cliff + '<span class="cut">…</span></p>' + fog + '</div>' +
-      '<button class="btn sh-go" type="button" data-unlock>이어서 읽기</button>' +
+      '<button class="btn sh-go" type="button" data-unlock>🔓 가린 단어까지 이어서 읽기</button>' +
       '<p class="sh-note">아래 세 장은 무료로 먼저 보여 드려요</p></div>';
   }
   function renderResult(s) {
@@ -1561,22 +1561,57 @@
   document.getElementById("unlockBtn").addEventListener("click", openSheet);
 
   /* ---------- 결제 시트 (흐름만 보여 줌) ---------- */
+  /* 3단 묶음. 서버 가격표(src/config/products.ts 의 BUNDLES)와 같아야 해요. */
+  var BUNDLES = {
+    love: [["love-2", ["love", "match"], 44900], ["love-3", ["love", "match", "newyear"], 59900]],
+    match: [["match-2", ["match", "love"], 44900], ["match-3", ["match", "love", "newyear"], 59900]],
+    newyear: [["newyear-2", ["newyear", "love"], 41900], ["newyear-3", ["newyear", "love", "life"], 64900]],
+    life: [["life-2", ["life", "newyear"], 52900], ["life-3", ["life", "newyear", "love"], 64900]]
+  };
+  var WON = function (n) { return n.toLocaleString("ko-KR") + "원"; };
+  var PNUM = function (id) { return Number(PRODS[id].price.replace(/[^0-9]/g, "")); };
   function openSheet() {
+    var id = PRODS[CUR] ? CUR : "love", bs = BUNDLES[id] || BUNDLES.love;
+    var tiers = [[id, [id], PNUM(id)]].concat(bs).map(function (t, i) {
+      var sum = t[1].reduce(function (a, k) { return a + PNUM(k); }, 0), off = Math.round((1 - t[2] / sum) * 100);
+      var names = t[1].map(function (k) { return PRODS[k].title; }).join(" + ");
+      var perk = i === 0 ? "11개 장 · 웹 + PDF" : i === 1 ? "🎧 목소리 마무리 편지 포함" : "🎧 목소리 편지 + 💬 질문 1개 무료";
+      return '<label class="tier' + (i === 1 ? " pick" : "") + '"><input type="radio" name="tier" value="' + t[0] + '" data-amt="' + t[2] + '"' + (i === 1 ? " checked" : "") + '>' +
+        (i === 1 ? '<span class="tier-flag">추천</span>' : '') +
+        '<span class="tier-main"><b>' + ["딱 이것만", "같이 보면 더 정확해", "끝까지 다 볼래"][i] + '</b><span>' + names + '</span><span class="tier-perk">' + perk + '</span></span>' +
+        '<span class="tier-price">' + (off > 0 ? '<s>' + WON(sum) + '</s><em>' + off + '%</em>' : '') + '<b>' + WON(t[2]) + '</b></span></label>';
+    }).join("");
     var back = document.createElement("div");
     back.className = "sheet-back";
-    back.innerHTML = '<div class="sheet pad" role="dialog" aria-modal="true" aria-label="전체 풀이 열기"><div class="grab"></div>' +
-      '<h2 style="font-size:19px">전체 풀이 열기</h2>' +
-      '<div class="sheet-price"><span>' + PR().title + ' · 11개 장 · 웹 + PDF</span><b>' + PR().price + '</b></div>' +
+    back.innerHTML = '<div class="sheet pad mz-sheet" role="dialog" aria-modal="true" aria-label="이어서 읽기"><div class="grab"></div>' +
+      '<h2 style="font-size:20px">끊긴 데서 이어 읽을래?</h2><p class="mz-sheet-sub">하나만 봐도 되고, 같이 보면 겹치는 부분까지 이어서 풀어 줘.</p>' +
+      '<div class="tiers">' + tiers + '</div>' +
+      '<div class="mz-field"><label for="ph">결과 받을 휴대폰 번호</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">' +
+        '<span>가입 없이 이 번호로 결과 링크를 보내 줘. 나중에 [내 리포트]에서 이 번호로 다시 볼 수 있어.</span></div>' +
+      '<div class="paym" role="radiogroup" aria-label="결제 수단">' + ["카카오페이", "네이버페이", "토스페이", "카드"].map(function (m, i) {
+        return '<label><input type="radio" name="paym"' + (i === 0 ? " checked" : "") + '><span>' + m + '</span></label>'; }).join("") + '</div>' +
       '<div class="agree"><label class="all"><input type="checkbox" id="ag-all"><span>아래 내용에 모두 동의해요</span></label>' +
       '<label><input type="checkbox" class="ag"><span>[필수] 이용약관에 동의해요</span></label>' +
-      '<label><input type="checkbox" class="ag"><span>[필수] 개인정보 수집·이용(생년월일시, 이메일)에 동의해요</span></label>' +
+      '<label><input type="checkbox" class="ag"><span>[필수] 개인정보 수집·이용(생년월일시, 휴대폰 번호)에 동의해요</span></label>' +
       '<label><input type="checkbox" class="ag"><span>[필수] 디지털 콘텐츠라 풀이 제공이 시작되면 청약철회가 제한된다는 점을 확인했어요</span></label></div>' +
-      '<button class="btn" type="button" id="payBtn" disabled>카카오로 로그인하고 결제하기</button>' +
-      '<p class="sheet-msg" id="sheetMsg" hidden>샘플 화면이라 여기까지만 보여 드려요. 실제 사이트에서는 카카오 로그인, 토스 결제를 거쳐 나머지 장이 한 장씩 채워져요.</p>' +
-      '<button class="skip" type="button" id="closeSheet">닫기</button></div>';
+      '<button class="btn" type="button" id="payBtn" disabled>결제하기</button>' +
+      '<p class="sheet-msg" id="sheetMsg" hidden>샘플 화면이라 여기까지만 보여 줘. 실제 사이트에서는 토스 결제창이 열리고, 나머지 장이 한 장씩 채워져.</p>' +
+      '<button class="skip" type="button" id="closeSheet">다음에 볼게</button></div>';
     document.body.appendChild(back);
-    var all = back.querySelector("#ag-all"), ags = back.querySelectorAll(".ag"), pay = back.querySelector("#payBtn");
-    function sync() { var ok = Array.prototype.every.call(ags, function (a) { return a.checked; }); all.checked = ok; pay.disabled = !ok; }
+    var all = back.querySelector("#ag-all"), ags = back.querySelectorAll(".ag"), pay = back.querySelector("#payBtn"), ph = back.querySelector("#ph");
+    function amt() { var r = back.querySelector('input[name="tier"]:checked'); return Number(r.dataset.amt); }
+    function sync() {
+      var ok = Array.prototype.every.call(ags, function (a) { return a.checked; });
+      all.checked = ok; pay.disabled = !ok || ph.value.replace(/\D/g, "").length < 10;
+      pay.textContent = WON(amt()) + " 결제하고 이어 읽기";
+      back.querySelectorAll(".tier").forEach(function (t) { t.classList.toggle("on", t.querySelector("input").checked); });
+    }
+    ph.addEventListener("input", function () {
+      var d = ph.value.replace(/\D/g, "").slice(0, 11);
+      ph.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + "-" + d.slice(3) : d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+      sync();
+    });
+    back.querySelectorAll('input[name="tier"]').forEach(function (r) { r.addEventListener("change", sync); });
     all.addEventListener("change", function () { ags.forEach(function (a) { a.checked = all.checked; }); sync(); });
     ags.forEach(function (a) { a.addEventListener("change", sync); });
     pay.addEventListener("click", function () { back.querySelector("#sheetMsg").hidden = false; });
@@ -1585,31 +1620,46 @@
     document.addEventListener("keydown", onKey);
     back.querySelector("#closeSheet").addEventListener("click", close);
     back.addEventListener("click", function (e) { if (e.target === back) close(); });
+    sync();
   }
 
   /* ---------- 사이트: 상품 목록, 메뉴, 탭 ---------- */
   var PRODUCTS = [
-    { id: "newyear", cat: "newyear", title: "2027 신년운세", sub: "정미년 열두 달, 봉인해 둔 편지를 연지가 열어 드려요", price: "29,900원", img: "/media/n-letters.jpg", tag: "연지", live: true },
-    { id: "love", cat: "love", title: "연애사주", sub: "언제, 어떤 얼굴의 인연이 오는지 한결이 짚어 드려요", price: "29,900원", img: "/media/s-thread.jpg", tag: "한결", live: true },
-    { id: "fact", cat: "fact", title: "팩폭사주", sub: "듣기 싫어도 맞는 말, 내 사주가 숨겨 온 진짜 모습", glyph: "直" },
-    { id: "reunion", cat: "reunion", title: "재회사주", sub: "끊어진 줄 알았던 인연, 다시 이어질 결이 남았는지", glyph: "緣" },
-    { id: "match", cat: "match", title: "궁합사주", sub: "두 사람 사이의 실, 어디서 이어지고 어디서 엇갈리는지", price: "34,900원", img: "/media/m-hold.jpg", tag: "달래", live: true },
-    { id: "life", cat: "life", title: "인생사주", sub: "타고난 인생의 지도와 10년마다 바뀌는 대운의 물길", price: "44,900원", img: "/media/l-map.jpg", tag: "백운 선생", live: true }
+    { id: "match", cat: "match", title: "궁합사주", who: "달래", role: "궁합", hook: "그 사람이랑 나, 진짜 맞는 거 맞아?", sub: "둘 사이 어디서 끌리고 어디서 엇갈리는지", price: "34,900원", img: "/media/m-hold.jpg", badge: "🔥 인기", voice: true, live: true },
+    { id: "love", cat: "love", title: "연애사주", who: "한결", role: "연애", hook: "내 인연, 2027년 몇 월에 와?", sub: "인연이 가까워지는 달과 내 연애 패턴", price: "29,900원", img: "/media/s-thread.jpg", badge: "💘 연애 1순위", live: true },
+    { id: "newyear", cat: "newyear", title: "2027 신년운세", who: "연지", role: "신년", hook: "2027년, 내 해야 아니야?", sub: "정미년 열두 달 흐름을 편지로", price: "29,900원", img: "/media/n-letters.jpg", badge: "NEW", live: true },
+    { id: "life", cat: "life", title: "인생사주", who: "백운 선생", role: "인생", hook: "나 언제 풀리는데?", sub: "타고난 그릇과 10년마다 바뀌는 대운", price: "44,900원", img: "/media/l-map.jpg", badge: "📜 평생 소장", live: true },
+    { id: "reunion", cat: "reunion", title: "재회사주", who: "달래", role: "재회", hook: "걔, 다시 연락 올까?", sub: "다시 이어질지, 놓아줄지 같이 봐 줄게", img: "/media/m-split.jpg" },
+    { id: "fact", cat: "fact", title: "팩폭사주", role: "팩폭", hook: "듣기 싫어도 맞는 말 해 줄게", sub: "내 사주가 숨겨 온 진짜 모습", glyph: "直" }
   ];
-  var IMG_SITE = { "/media/s-thread.jpg": "/media/s-thread.jpg", "/media/n-letters.jpg": IMG["/media/n-letters.jpg"], "/media/l-map.jpg": IMG["/media/l-map.jpg"], "/media/m-hold.jpg": IMG["/media/m-hold.jpg"] };
+
+  var IMG_SITE = { "/media/s-thread.jpg": "/media/s-thread.jpg", "/media/m-split.jpg": "/media/m-split.jpg", "/media/m-hero.jpg": "/media/m-hero.jpg", "/media/n-letters.jpg": IMG["/media/n-letters.jpg"], "/media/l-map.jpg": IMG["/media/l-map.jpg"], "/media/m-hold.jpg": IMG["/media/m-hold.jpg"] };
   var toastT = null;
   function toast(t) { var el = document.getElementById("toast"); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 1900); }
   function renderCards(cat) {
     var list = PRODUCTS.filter(function (p) { return cat === "all" || p.cat === cat; });
     document.getElementById("cards").innerHTML = list.map(function (p) {
-      var thumb = p.live ? '<img src="' + IMG_SITE[p.img] + '" alt="">' : '<span class="glyph-big">' + p.glyph + '</span>';
-      return '<button type="button" class="pcard' + (p.live ? " wide" : " soon") + '" data-prod="' + p.id + '">' +
-        '<span class="thumb">' + thumb + '<span class="tag">' + (p.live ? p.tag : "준비 중") + '</span></span>' +
-        '<span class="txt"><b>' + p.title + '</b><span class="sub">' + p.sub + '</span>' + (p.live ? '' : '<span class="price">' + "곧 열려요" + '</span>') + '</span></button>';
+      var thumb = p.img ? '<img src="' + IMG_SITE[p.img] + '" alt="">' : '<span class="glyph-big">' + p.glyph + '</span>';
+      return '<button type="button" class="pcard mzc' + (p.live ? "" : " soon") + '" data-prod="' + p.id + '">' +
+        '<span class="thumb">' + thumb +
+          (p.live ? (p.badge ? '<span class="mzc-badge">' + p.badge + '</span>' : '') : '<span class="mzc-badge soon">곧 열려</span>') +
+          (p.voice ? '<span class="mzc-voice" aria-label="목소리 풀이">🎧</span>' : '') +
+          '<span class="mzc-who">' + (p.who ? p.who + ' · ' : '') + p.role + '</span></span>' +
+        '<span class="txt"><b>' + p.hook + '</b><span class="sub">' + p.title + ' · ' + p.sub + '</span>' +
+          '<span class="price">' + (p.live ? p.price + '<span class="mzc-free">첫 문장 무료</span>' : '알림 받기') + '</span></span></button>';
     }).join("");
     document.querySelectorAll("[data-prod]").forEach(function (b) { b.addEventListener("click", function () { openProduct(b.dataset.prod); }); });
   }
-  function openProduct(id) { if (PRODS[id]) go(id); else toast("준비 중인 풀이예요. 곧 열릴 거예요."); }
+  /* 고민 문장 칩 → 해당 풀이로 */
+  document.querySelectorAll("[data-worry]").forEach(function (b) { b.addEventListener("click", function () { openProduct(b.dataset.worry); }); });
+  /* 새벽 모드: 밤 11시~새벽 4시엔 인사말이 바뀜 */
+  (function () {
+    var h = new Date().getHours(), late = h >= 23 || h < 4, g = document.getElementById("mzGreet"), lv = document.getElementById("mzLive");
+    if (g) g.textContent = late ? "아직 안 자? 🌙" : h < 18 ? "오늘 밤, 뭐가 제일 궁금해?" : "밤이 오는 중 🌙";
+    if (lv) lv.textContent = late ? "새벽 모드" : "오늘 밤 열림";
+    document.documentElement.classList.toggle("mz-late", late);
+  })();
+  function openProduct(id) { if (PRODS[id]) go(id); else toast(id === "reunion" ? "재회사주는 달래가 준비 중이야. 곧 열릴게!" : "준비 중인 풀이야. 곧 열릴게!"); }
   document.querySelectorAll("[data-cat]").forEach(function (b) { b.addEventListener("click", function () {
     document.querySelectorAll("[data-cat]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); renderCards(b.dataset.cat);
   }); });
@@ -1647,8 +1697,11 @@
       body.innerHTML = '<div class="tab-pad"><button class="rep" type="button" data-go2="result"><img src="' + IMG_SITE[(PRODS[sv.prod] || PRODS.love).thumb] + '" alt=""><span><b>' + esc(sv.name) + '님의 ' + (PRODS[sv.prod] || PRODS.love).title + '</b><span>무료 미리보기 · 1~3장 열림 · 7개 장 잠김</span></span></button>' +
         '<p class="note">로그인하면 다른 기기에서도 리포트를 볼 수 있어요.</p></div>';
     } else {
-      body.innerHTML = '<div class="empty"><b>아직 받은 풀이가 없어요</b><span>풀이를 받으면 여기에 차곡차곡 모여요.</span><button class="btn" type="button" data-go2="love">연애사주 보러 가기</button></div>';
+      body.innerHTML = '<div class="empty"><b>아직 받은 풀이가 없어</b><span>풀이를 받으면 여기에 차곡차곡 모여.</span><button class="btn" type="button" data-go2="match">달래한테 물어보러 가기</button></div>';
     }
+    body.insertAdjacentHTML("beforeend", '<div class="tab-pad"><div class="mz-rv"><b>📱 전에 본 풀이, 번호로 다시 보기</b><span>결제할 때 적은 휴대폰 번호만 있으면 돼. 가입 필요 없어.</span>' +
+      '<div class="mz-rv-row"><input type="tel" inputmode="numeric" placeholder="010-0000-0000" aria-label="휴대폰 번호"><button type="button" class="btn" data-soon3>인증번호 받기</button></div></div></div>');
+    body.querySelectorAll("[data-soon3]").forEach(function (b) { b.addEventListener("click", soonToast); });
     body.querySelectorAll("[data-go2]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.go2); }); });
   }
 
