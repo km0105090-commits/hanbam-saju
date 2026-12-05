@@ -1626,29 +1626,37 @@
 
   /* ---------- 사이트: 상품 목록, 메뉴, 탭 ---------- */
   var PRODUCTS = [
-    { id: "match", cat: "match", title: "궁합사주", who: "달래", sub: "두 사람 사이, 어디서 끌리고 어디서 엇갈리는지", price: "34,900원", img: "/media/m-hold.jpg", badge: "BEST", live: true },
-    { id: "love", cat: "love", title: "연애사주", who: "한결", sub: "2027년 인연이 가까워지는 달과 나의 연애 결", price: "29,900원", img: "/media/s-thread.jpg", badge: "인기", live: true },
-    { id: "newyear", cat: "newyear", title: "2027 신년운세", who: "연지", sub: "정미년 열두 달, 봉인해 둔 편지를 열어 드려요", price: "29,900원", img: "/media/n-letters.jpg", badge: "NEW", live: true },
-    { id: "life", cat: "life", title: "인생사주", who: "백운 선생", sub: "타고난 그릇과 10년마다 바뀌는 대운의 물길", price: "44,900원", img: "/media/l-map.jpg", live: true },
-    { id: "reunion", cat: "reunion", title: "재회사주", who: "달래", sub: "다시 이어질지, 놓아줄지 함께 봐 드려요", img: "/media/m-split.jpg" },
-    { id: "fact", cat: "love", title: "팩폭사주", who: "", sub: "듣기 싫어도 맞는 말, 내 사주가 숨겨 온 모습", img: "/media/m-eyes.jpg" }
+    { id: "match", cat: "match", title: "궁합사주", who: "달래", sub: "두 사람 사이, 어디서 끌리고 어디서 엇갈리는지", price: "34,900원", pos: "50% 22%", img: "/media/m-hold.jpg", badge: "BEST", live: true },
+    { id: "love", cat: "love", title: "연애사주", who: "한결", sub: "2027년 인연이 가까워지는 달과 나의 연애 결", price: "29,900원", pos: "56% 18%", img: "/media/s-thread.jpg", badge: "인기", live: true },
+    { id: "newyear", cat: "newyear", title: "2027 신년운세", who: "연지", sub: "정미년 열두 달, 봉인해 둔 편지를 열어 드려요", price: "29,900원", pos: "40% 36%", img: "/media/n-letters.jpg", badge: "NEW", live: true },
+    { id: "life", cat: "life", title: "인생사주", who: "백운 선생", sub: "타고난 그릇과 10년마다 바뀌는 대운의 물길", price: "44,900원", pos: "50% 8%", img: "/media/l-map.jpg", live: true },
+    { id: "reunion", cat: "reunion", title: "재회사주", who: "달래", sub: "다시 이어질지, 놓아줄지 함께 봐 드려요", pos: "50% 18%", img: "/media/m-split.jpg" },
+    { id: "fact", cat: "love", title: "팩폭사주", who: "", sub: "듣기 싫어도 맞는 말, 내 사주가 숨겨 온 모습", pos: "50% 40%", img: "/media/m-eyes.jpg" }
   ];
 
 
-  var IMG_SITE = { "/media/s-thread.jpg": "/media/s-thread.jpg", "/media/m-split.jpg": "/media/m-split.jpg", "/media/m-hero.jpg": "/media/m-hero.jpg", "/media/n-letters.jpg": IMG["/media/n-letters.jpg"], "/media/l-map.jpg": IMG["/media/l-map.jpg"], "/media/m-hold.jpg": IMG["/media/m-hold.jpg"] };
+  var IMG_SITE = { "/media/m-eyes.jpg": "/media/m-eyes.jpg", "/media/s-thread.jpg": "/media/s-thread.jpg", "/media/m-split.jpg": "/media/m-split.jpg", "/media/m-hero.jpg": "/media/m-hero.jpg", "/media/n-letters.jpg": IMG["/media/n-letters.jpg"], "/media/l-map.jpg": IMG["/media/l-map.jpg"], "/media/m-hold.jpg": IMG["/media/m-hold.jpg"] };
   var toastT = null;
   function toast(t) { var el = document.getElementById("toast"); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 1900); }
   function renderCards(cat) {
     var list = PRODUCTS.filter(function (p) { return cat === "all" || p.cat === cat; });
     document.getElementById("cards").innerHTML = list.map(function (p) {
       return '<button type="button" class="pcard cwc' + (p.live ? "" : " soon") + '" data-prod="' + p.id + '">' +
-        '<span class="thumb"><img src="' + IMG_SITE[p.img] + '" alt="">' +
+        '<span class="thumb"><img src="' + IMG_SITE[p.img] + '" alt="" loading="lazy" style="object-position:' + (p.pos || "50% 20%") + '"><span class="cwc-frame" aria-hidden="true"></span>' +
           (p.live ? (p.badge ? '<span class="cwc-badge">' + p.badge + '</span>' : '') : '<span class="cwc-badge soon">준비 중</span>') +
           '<span class="cwc-name">' + (p.who ? "<small>" + p.who + "의</small>" : "") + '<b>' + p.title.replace("2027 ", "") + '</b></span></span>' +
         '<span class="txt"><span class="sub">' + p.sub + '</span>' +
-          '<span class="price">' + (p.live ? p.price : '곧 열려요') + '</span></span></button>';
+          '<span class="price">' + (p.live ? p.price + '<i>미리보기 무료</i>' : '곧 열려요') + '</span></span></button>';
     }).join("");
-    document.querySelectorAll("#cards [data-prod]").forEach(function (b) { b.addEventListener("click", function () { openProduct(b.dataset.prod); }); });
+    document.querySelectorAll("#cards [data-prod]").forEach(function (b, k) { b.style.setProperty("--d", (k % 2) * 90 + "ms"); b.addEventListener("click", function () { openProduct(b.dataset.prod); }); });
+    reveal(document.querySelectorAll("#cards .pcard, .cw-band, .cw-rev, .cw-home .cw-sec-head"));
+  }
+  /* 스크롤하면 카드가 살짝 떠오르며 나타남 */
+  var revIO = null;
+  function reveal(list) {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    if (!revIO) revIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); revIO.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
+    list.forEach(function (el) { el.classList.add("rv"); revIO.observe(el); });
   }
   /* 첫 화면: 캐릭터 전체 화면 슬라이드 + 버튼 하나 */
   (function () {
@@ -1740,12 +1748,21 @@
 
   /* ---------- 화면 전환 ---------- */
   var VIEWS = ["home", "intro", "form", "result", "today", "box", "me"], TABS = ["home", "today", "box", "me"];
+  /* 결과: 아래 결제 막대는 첫 정곡 상자를 지나면 나타남 */
+  function resultBar() {
+    var bar = document.querySelector("#v-result .cta-bar");
+    function chk() { var sh = document.querySelector("#v-result .sharp"); if (!sh || document.getElementById("v-result").hidden) { bar.classList.remove("cw-hide"); return; } bar.classList.toggle("cw-hide", sh.getBoundingClientRect().bottom > 80); }
+    if (!resultBar.on) { window.addEventListener("scroll", chk, { passive: true }); resultBar.on = true; }
+    chk();
+  }
   function show(v) {
     if (PRODS[v]) { applyProduct(v); v = "intro"; }
     if (v !== "intro") bgmStop();
     if (v === "intro" && !ORIG.film) applyProduct("love");
     if (VIEWS.indexOf(v) < 0) v = "home";
     VIEWS.forEach(function (x) { document.getElementById("v-" + x).hidden = x !== v; });
+    drawer.hidden = true; document.querySelectorAll(".sheet-back").forEach(function (b) { b.remove(); });
+    var vw = document.getElementById("v-" + v); vw.classList.remove("vin"); void vw.offsetWidth; vw.classList.add("vin");
     var tb = document.getElementById("tabbar"); tb.hidden = TABS.indexOf(v) < 0;
     tb.querySelectorAll("[data-tab]").forEach(function (b) { if (b.dataset.tab === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     drawer.querySelectorAll("[data-dprod]").forEach(function (b) { b.classList.toggle("cur", v === "intro" && b.dataset.dprod === CUR); });
@@ -1755,7 +1772,7 @@
     cancelAnimationFrame(skyRAF); clearTimeout(typeTimer); clearTimers();
     if (v === "intro") { startSky(); runHeroBubble(); setupScenes(); setupFilm(); setupStory(); setupFlow(); if (!qBody.innerHTML) qGo(0); }
     if (v === "form") startForm(true);
-    if (v === "result") { var s = (state && state.birth) ? state : (loadSaved() || SAMPLE); renderResult(s); }
+    if (v === "result") { var s = (state && state.birth) ? state : (loadSaved() || SAMPLE); renderResult(s); resultBar(); }
   }
   function go(v) { if (v === "intro") v = CUR; if (location.hash === "#" + v) show(v); else location.hash = v; }
   document.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.go); }); });
