@@ -14,7 +14,7 @@
 - `src/app/api/saju` — 만세력 계산 API (AI 풀이 생성 때 사용)
 - `src/app/api/payments/confirm` — 토스페이먼츠 결제 승인 뼈대 (아직 화면과 미연결)
 - `src/config/products.ts` — 상품·가격표. 결제 금액은 서버에서 이 표로 검증.
-- `public/media/` — 그림(jpg), 홍연 목소리(mp3, 1.17배속)
+- `public/media/` — 그림(jpg), 달래 목소리(mp3, 1.17배속)
 - `docs/` — 기획서, 상품별 AI 프롬프트, 오픈 안내서
 
 ## 원칙

@@ -65,13 +65,13 @@
     }
   };
   PRODS.match = {
-    title: "궁합사주", who: "홍연", price: "34,900원", face: IMG["/media/m-face.jpg"], hero: IMG["/media/m-hero.jpg"], mode: 2, petals: 6,
-    heroAlt: "붉은 저고리에 금빛 꽃비녀를 꽂은 안내자 홍연",
+    title: "궁합사주", who: "달래", price: "34,900원", face: IMG["/media/m-face.jpg"], hero: IMG["/media/m-hero.jpg"], mode: 2, petals: 6,
+    heroAlt: "붉은 저고리에 금빛 꽃비녀를 꽂은 안내자 달래",
     lines: ["누구 생각하면서\n이 화면 열었는지 알 것 같은데."],
     q: PRODS.love.q,
     wants: ["우리 사이의 앞날", "잘 맞는 점과 부딪히는 점", "이 사람이 내 인연일까", "지금 내가 해야 할 일"], defWant: "우리 사이의 앞날",
     samples: PRODS.love.samples, reviews: PRODS.love.reviews, thumb: "/media/m-hold.jpg",
-    toc: [[1, "한눈에 보는 두 사람", true], [2, "두 사람의 사주팔자", true], [3, "합쳐 본 오행", true], [4, "두 사람의 기질 비교"], [5, "끌림과 부딪힘"], [6, "관계의 흐름"], [7, "두 사람의 2027년"], [8, "오래 가는 법"], [9, "그 사람 마음을 여는 말"], [10, "궁금한 점에 대한 홍연의 답"], [11, "마무리 편지", true]]
+    toc: [[1, "한눈에 보는 두 사람", true], [2, "두 사람의 사주팔자", true], [3, "합쳐 본 오행", true], [4, "두 사람의 기질 비교"], [5, "끌림과 부딪힘"], [6, "관계의 흐름"], [7, "두 사람의 2027년"], [8, "오래 가는 법"], [9, "그 사람 마음을 여는 말"], [10, "궁금한 점에 대한 달래의 답"], [11, "마무리 편지", true]]
   };
   PRODS.newyear = {
     title: "2027 신년운세", who: "연지", price: "29,900원", face: IMG["/media/n-face.jpg"], hero: IMG["/media/n-hero.jpg"], mode: 3, petals: 0,
@@ -318,10 +318,10 @@
     }
   };
   FLOW.match = {
-    who: "홍연", layers: [["hold", "/media/m-hold.jpg"], ["split", "/media/m-split.jpg"], ["eyes", "/media/m-eyes.jpg", "/media/m-eyes-c.jpg"], ["write", "/media/m-write.jpg"], ["porch", "/media/m-porch.jpg"]],
+    who: "달래", layers: [["hold", "/media/m-hold.jpg"], ["split", "/media/m-split.jpg"], ["eyes", "/media/m-eyes.jpg", "/media/m-eyes-c.jpg"], ["write", "/media/m-write.jpg"], ["porch", "/media/m-porch.jpg"]],
     bubbles: ["1분이면 끝나요", "그 사람 생일만 알면 돼요", "두 사람, 어디서 엇갈릴까요?", "이 실, 이어질까요?"],
     intro: [
-      { bg: "hero", eyebrow: "홍연의 궁합사주", vo: "hy_01_intro", line: "왔네요.\n누구 생각하면서 이 화면 열었는지,\n저는 알 것 같은데.", choices: [{"t": "네… 맞아요", "k": "계기", "v": "마음에 둔 사람", "say": "역시. 표정에 다 쓰여 있었어요.", "vo": "hy_r01a"}, {"t": "아닌데요?", "k": "계기", "v": "아니라고 함", "say": "그래요? 그럼 왜 귀가 빨개졌을까.", "vo": "hy_r01b"}] },
+      { bg: "hero", eyebrow: "달래의 궁합사주", vo: "hy_01_intro", line: "왔네요.\n누구 생각하면서 이 화면 열었는지,\n저는 알 것 같은데.", choices: [{"t": "네… 맞아요", "k": "계기", "v": "마음에 둔 사람", "say": "역시. 표정에 다 쓰여 있었어요.", "vo": "hy_r01a"}, {"t": "아닌데요?", "k": "계기", "v": "아니라고 함", "say": "그래요? 그럼 왜 귀가 빨개졌을까.", "vo": "hy_r01b"}] },
       { bg: "hold", vo: "hy_02_thread", line: "두 사람 사이엔 실이 하나 있어요.\n근데 이 실, 지금\n[[○○○]] 상태예요.", choices: [{"t": "팽팽했으면 좋겠어요", "k": "바라는 것", "v": "가까워지길", "say": "당기고 싶군요. 좋아요.", "vo": "hy_r02a"}, {"t": "끊어질까 봐 무서워요", "k": "바라는 것", "v": "끊어질까 불안", "say": "겁나는 건, 그만큼 소중하단 뜻이에요.", "vo": "hy_r02b"}, {"t": "그냥 확인만 할래요", "k": "바라는 것", "v": "확인만", "say": "쿨하네요. 그런 사람이 더 궁금하던데.", "vo": "hy_r02c"}] },
       { bg: "split", vo: "hy_03_split", line: "보통 이쯤에서 실이 두 갈래로 갈라져요.\n이유는 둘 중 한 사람의\n[[○○○○]] 때문이고요.", choices: [{"t": "제 탓일까 봐 걱정돼요", "k": "갈라지는 이유", "v": "내 탓일까 걱정", "say": "자책부터 하는 사람이네요, 당신.", "vo": "hy_r03a"}, {"t": "그 사람 쪽이겠죠", "k": "갈라지는 이유", "v": "상대 쪽이라 생각", "say": "그럴 수도요. 근데 결과 보고 놀라지 마요.", "vo": "hy_r03b"}] },
       { bg: "eyes", vo: "hy_04_eyes", line: "그건 아직 말 못 해요.\n대신 하나만 알려 줄게요.\n두 사람, [[○○]]은 정말 잘 맞아요.", choices: [{"t": "대화는 잘 통해요", "k": "잘 맞는 점", "v": "대화", "say": "역시, 그쪽이 맞았네요.", "vo": "hy_r04a"}, {"t": "같이 있으면 편해요", "k": "잘 맞는 점", "v": "편안함", "say": "편한 사이는 흔하지 않아요.", "vo": "hy_r04b"}, {"t": "솔직히 잘 모르겠어요", "k": "잘 맞는 점", "v": "잘 모름", "say": "모르겠다는 것도 답이에요.", "vo": "hy_r04c"}] },
@@ -546,7 +546,7 @@
   });
   document.getElementById("flPanel").addEventListener("pointerdown", function () { bgmStart(); });
 
-  /* 홍연 목소리: 대사 글자를 음성 구간에 맞추고, 말하는 동안 배경음을 줄이고 입을 움직인다 */
+  /* 달래 목소리: 대사 글자를 음성 구간에 맞추고, 말하는 동안 배경음을 줄이고 입을 움직인다 */
   var VO = { el: null, an: null, buf: null, src: null, timers: [] };
   function voCan() { if (!VO) return false; var ua = navigator.userActivation; return ua ? ua.hasBeenActive : VO.unlocked; }
   function voDuck(on) { if (!BGM.ctx || !BGM.on) return; var t = BGM.ctx.currentTime, g = BGM.master.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(on ? .22 : .7, t + (on ? .25 : 1.2)); }
@@ -757,7 +757,7 @@
     glCanvas.width = Math.round(r.width * dpr); glCanvas.height = Math.round(r.height * dpr);
     gl.viewport(0, 0, glCanvas.width, glCanvas.height);
   }
-  /* 눈 깜박임·입 움직임 (궁합사주 홍연) */
+  /* 눈 깜박임·입 움직임 (궁합사주 달래) */
   var BLINK = { next: 0, start: -1, dbl: false }, SPEAK = { until: 0, from: 0 };
   function blinkAmt(t) {
     if (!BLINK.next) BLINK.next = t + 1800;
@@ -1513,7 +1513,7 @@
     var HAP6 = { 0: 1, 1: 0, 2: 11, 11: 2, 3: 10, 10: 3, 4: 9, 9: 4, 5: 8, 8: 5, 6: 7, 7: 6 }, ba = A.day[1], bb = B.day[1];
     var br = HAP6[ba] === bb ? "합(合)" : Math.abs(ba - bb) === 6 ? "충(沖)" : "잔잔한";
     var LOCK_I = '<span class="cut">' + LOCK_SVG + '</span>';
-    var teaseA = '<div class="tease tease-img"><div class="ti-art"><img src="' + IMG["/media/m-letter.jpg"] + '" alt="붉은 봉인의 서찰을 입가에 댄 홍연"><span class="ti-seal"></span></div><div class="ti-body" data-vo="hy_res02"><span class="tease-tag">홍연이 먼저 짚어 본 것</span>' +
+    var teaseA = '<div class="tease tease-img"><div class="ti-art"><img src="' + IMG["/media/m-letter.jpg"] + '" alt="붉은 봉인의 서찰을 입가에 댄 달래"><span class="ti-seal"></span></div><div class="ti-body" data-vo="hy_res02"><span class="tease-tag">달래이 먼저 짚어 본 것</span>' +
       '<p>' + name + '님과 ' + pn + '님은 일간끼리 <b>' + rel[0] + '</b> 사이예요. 그리고 두 사람의 일지엔 <b>' + br + '</b> 기운이 하나 보여요. 이게 두 사람 사이에서 <span class="hid">○○○○○</span>로 나타나는데<span class="cut">…</span>' + LOCK_I + '</p></div></div>';
     var T = s.talk || {}, mq = T["갈라지는 이유"];
     var MQ = { "내 탓일까 걱정": ["혹시 내 탓일까 걱정된다고 하셨죠.", "두 사람 사주를 나란히 놓으면 " + name + "님이 먼저 참고, 먼저 맞추는 구조예요. 그래서 문제가 생기면 자책부터 하게 되는 거고요. 누구 탓이 아니라 기운이 흐르는 방향의 문제예요."],
@@ -1542,7 +1542,7 @@
       [7, "두 사람의 2027년", "2027년, 두 사람에게 같이 오는 기운이 하나 있어요.", '<div class="mini-cal"><div></div><div class="hi"></div><div></div><div></div><div class="hi"></div><div></div><div></div><div></div><div class="hi"></div><div></div><div></div><div></div></div><p>달마다 함께 해 보면 좋은 일과 조심하면 좋은 말을 적었어요.</p>'],
       [8, "오래 가는 법", "두 사람이 오래 가려면 딱 하나만 지키면 돼요.", '<p>☐ 연락의 리듬 ☐ 다툰 뒤 먼저 말 거는 쪽 ☐ 돈 쓰는 방식 ☐ 서로의 혼자 시간</p>'],
       [9, "그 사람 마음을 여는 말", pn + "님 마음을 여는 말은 의외로 짧아요.", '<p>상대의 일간에 맞는 말투, 피해야 할 말, 마음이 열리는 타이밍까지.</p>'],
-      [10, "“" + esc(s.want) + "”에 대한 홍연의 답", name + "님, 이 질문은 제가 제일 오래 봤어요.", '<p>지금 두 사람의 흐름에서 가장 가능성이 큰 방향과, 그 흐름을 좋은 쪽으로 당기는 방법을 이야기할게요. 결과를 단정하기보다 어떤 때, 어떤 마음이 좋은지 짚어 줄게요.</p>']
+      [10, "“" + esc(s.want) + "”에 대한 달래의 답", name + "님, 이 질문은 제가 제일 오래 봤어요.", '<p>지금 두 사람의 흐름에서 가장 가능성이 큰 방향과, 그 흐름을 좋은 쪽으로 당기는 방법을 이야기할게요. 결과를 단정하기보다 어떤 때, 어떤 마음이 좋은지 짚어 줄게요.</p>']
     ];
     var teaseC = '<div class="talk" style="padding-top:18px"><div class="ava">' + dali() + '</div><div class="say-bubble" data-vo="hy_res04">두 사람 사이에 같은 장면이 두 번 반복돼요. 두 번째 장면에서 누가 먼저 손을 내미느냐에 따라<span class="cut">…</span>' + LOCK_I + '</div></div>';
     var locked = '<div class="locked-wrap">' + L.map(function (l, i) {
@@ -1593,7 +1593,7 @@
     { id: "love", cat: "love", title: "연애사주", sub: "언제, 어떤 얼굴의 인연이 오는지 한결이 짚어 드려요", price: "29,900원", img: "/media/s-thread.jpg", tag: "한결", live: true },
     { id: "fact", cat: "fact", title: "팩폭사주", sub: "듣기 싫어도 맞는 말, 내 사주가 숨겨 온 진짜 모습", glyph: "直" },
     { id: "reunion", cat: "reunion", title: "재회사주", sub: "끊어진 줄 알았던 인연, 다시 이어질 결이 남았는지", glyph: "緣" },
-    { id: "match", cat: "match", title: "궁합사주", sub: "두 사람 사이의 실, 어디서 이어지고 어디서 엇갈리는지", price: "34,900원", img: "/media/m-hold.jpg", tag: "홍연", live: true },
+    { id: "match", cat: "match", title: "궁합사주", sub: "두 사람 사이의 실, 어디서 이어지고 어디서 엇갈리는지", price: "34,900원", img: "/media/m-hold.jpg", tag: "달래", live: true },
     { id: "life", cat: "life", title: "인생사주", sub: "타고난 인생의 지도와 10년마다 바뀌는 대운의 물길", price: "44,900원", img: "/media/l-map.jpg", tag: "백운 선생", live: true }
   ];
   var IMG_SITE = { "/media/s-thread.jpg": "/media/s-thread.jpg", "/media/n-letters.jpg": IMG["/media/n-letters.jpg"], "/media/l-map.jpg": IMG["/media/l-map.jpg"], "/media/m-hold.jpg": IMG["/media/m-hold.jpg"] };
