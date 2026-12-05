@@ -1674,6 +1674,7 @@
       slides.forEach(function (el, k) { el.classList.toggle("on", k === i); });
       dots.forEach(function (d, k) { d.setAttribute("aria-selected", k === i); });
       var t = hero.querySelector(".cw-hero-txt"); t.classList.remove("in"); void t.offsetWidth; t.classList.add("in");
+      hero.classList.remove("swell"); void hero.offsetWidth; hero.classList.add("swell");
       who.textContent = S[i][1]; ttl.textContent = S[i][2]; qt.textContent = S[i][3]; cta.textContent = S[i][4];
     }
     function auto() { clearInterval(timer); if (!reduce) timer = setInterval(function () { if (!document.getElementById("v-home").hidden) set(i + 1); }, 5200); }
@@ -1682,15 +1683,36 @@
     var x0 = null;
     hero.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     hero.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { set(i + (dx < 0 ? 1 : -1)); auto(); } x0 = null; });
+    /* 첫 진입 연출: 어둠 속에서 달이 떠오르고 문장이 나타난 뒤 안개가 걷힘 (세션당 한 번, 누르면 건너뜀) */
+    var op = document.getElementById("cwOpen"), seen = false;
+    try { seen = sessionStorage.getItem("hb-open") === "1"; } catch (e) {}
+    function openDone() { if (!op || op.classList.contains("out")) return; op.classList.add("out"); hero.classList.add("lit"); setTimeout(function () { op.remove(); }, 1200); try { sessionStorage.setItem("hb-open", "1"); } catch (e) {} }
+    if (!op || seen || reduce || location.hash.replace("#", "") && location.hash !== "#home") { if (op) op.remove(); hero.classList.add("lit"); }
+    else { document.body.appendChild(op); op.classList.add("play"); op.addEventListener("click", openDone); setTimeout(openDone, 3900); }
+    /* 손가락·마우스를 따라 달빛이 번짐 */
+    var glow = document.getElementById("cwGlow");
+    function glowAt(x, y) { var r = hero.getBoundingClientRect(); glow.style.setProperty("--gx", (x - r.left) + "px"); glow.style.setProperty("--gy", (y - r.top) + "px"); glow.classList.add("on"); }
+    hero.addEventListener("pointermove", function (e) { glowAt(e.clientX, e.clientY); });
+    hero.addEventListener("pointerleave", function () { glow.classList.remove("on"); });
+    hero.addEventListener("touchmove", function (e) { glowAt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
     set(0); auto();
-    /* 별 반짝임 + 별똥별 */
+    /* 별 반짝임 + 별똥별 + 떠오르는 금빛 가루 */
     var cv = document.getElementById("cwStars"), cx = cv.getContext("2d"), st = [], W = 0, H = 0, shoot = null;
     function size() { var r = window.devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
-      st = []; for (var k = 0; k < 70; k++) st.push([Math.random() * W, Math.random() * H * .6, Math.random() * 1.3 + .3, Math.random() * 6.28]); }
+      st = []; for (var k = 0; k < 70; k++) st.push([Math.random() * W, Math.random() * H * .6, Math.random() * 1.3 + .3, Math.random() * 6.28]);
+      dust = []; for (var j = 0; j < 34; j++) dust.push(newDust(true)); }
+    var dust = [];
+    function newDust(any) { return { x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: Math.random() * 1.8 + .6, v: Math.random() * .35 + .15, w: Math.random() * 6.28, a: Math.random() * .5 + .35 }; }
     function draw(t) {
       if (!document.getElementById("v-home").hidden) {
         cx.clearRect(0, 0, W, H);
         st.forEach(function (s0) { var a = .35 + .65 * Math.abs(Math.sin(t / 900 + s0[3])); cx.fillStyle = "rgba(220,232,255," + a + ")"; cx.beginPath(); cx.arc(s0[0], s0[1], s0[2], 0, 6.28); cx.fill(); });
+        dust.forEach(function (d, k) {
+          d.y -= d.v; d.x += Math.sin(t / 1400 + d.w) * .25; if (d.y < -10) dust[k] = newDust(false);
+          var fade = Math.min(1, (H - d.y) / 160) * Math.min(1, d.y / 120), g2 = cx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 4);
+          g2.addColorStop(0, "rgba(255,226,160," + (d.a * fade) + ")"); g2.addColorStop(1, "rgba(255,226,160,0)");
+          cx.fillStyle = g2; cx.beginPath(); cx.arc(d.x, d.y, d.r * 4, 0, 6.28); cx.fill();
+        });
         if (!shoot && Math.random() < .006) shoot = { x: Math.random() * W * .8 + W * .2, y: Math.random() * H * .25, l: 0 };
         if (shoot) { shoot.l += 1; var len = 90, px = shoot.x - shoot.l * 7, py = shoot.y + shoot.l * 3.2;
           var g = cx.createLinearGradient(px, py, px + len, py - len * .45); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)");
