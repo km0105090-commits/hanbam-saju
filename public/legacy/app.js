@@ -1247,6 +1247,19 @@
     "원하는 것을 손에 쥐는 일보다 남의 몫을 먼저 챙기기 쉬워요",
     "스스로 기준을 세우고 지켜야 하는 일이 많아서 피로가 조용히 쌓이기 쉬워요",
     "쉬어 가는 법을 몰라 충전 없이 달리는 날이 많아요"];
+  /* 끊은 뒤 한 줄 예고: 이미 계산해 둔 구체적인 것 하나가 있다고만 알리고, 내용(몇 월인지)은 전체 풀이에서 엽니다.
+     근거는 일지(배우자 자리)와 육합(六合)을 이루는 달. 子丑·寅亥·卯戌·辰酉·巳申·午未 → 짝 지지 = (1 - 일지) mod 12,
+     달은 절기 기준으로 丑=1월 … 亥=11월, 子=12월. */
+  function hapMonth(dayBr) { var b = mod(1 - dayBr, 12); return b === 0 ? 12 : b; }
+  function moreHTML(o) {
+    var db = o.P.day[1], who = PR().who, ji = BR_KO[db] + '(' + BR[db] + ')', wa = '축인진신술'.indexOf(BR_KO[db]) > -1 ? '과' : '와';
+    var body = CUR === "life"
+      ? o.name + '님 일지 ' + ji + wa + ' 손을 잡는 달이 해마다 한 번 돌아와요. 다음 굽이를 열어 줄 사람은 그 달에 만날 가능성이 커 보이는데, 그 달이 몇 월인지와 어떤 사람인지는 전체 풀이에 적어 두었어요.'
+      : CUR === "newyear"
+      ? '2027년에 ' + o.name + '님 일지 ' + ji + wa + ' 손을 잡는 달이 한 번 들어와요. 그 달에 먼저 움직이면 일이든 사람이든 반응이 먼저 오는 쪽이 사주에 하나 더 보여요. 그 달이 몇 월인지와 어느 쪽인지는 전체 풀이에 적어 두었어요.'
+      : '2027년에 ' + o.name + '님 배우자 자리인 일지 ' + ji + wa + ' 손을 잡는 달이 한 번 들어와요. 그 달에 먼저 마음을 보이면 상대가 보일 반응 하나가 사주에 더 보여요. 그 달이 몇 월인지와 그 반응은 전체 풀이에 적어 두었어요.';
+    return '<p class="sh-more" data-month="' + hapMonth(db) + '"><span>' + iga(who) + ' 하나 더 짚어 둔 것</span>' + body + '</p>';
+  }
   function sharpHTML(o) {
     var P = o.P, me = ST_EL[P.day[0]], cnt = [0, 0, 0, 0, 0];
     [P.hour, P.day, P.month, P.year].forEach(function (p) { if (p) { cnt[ST_EL[p[0]]]++; cnt[BR_EL[p[1]]]++; } });
@@ -1259,6 +1272,7 @@
       '<p class="sh-why"><span>왜 그런지</span>' + why + '</p>' +
       '<p class="sh-ans"><span>' + o.qLabel + '</span>' + o.answer + '</p>' +
       '<div class="sh-cut"><p>' + o.cliff + '<span class="cut">…</span></p>' + fog + '</div>' +
+      moreHTML(o) +
       '<button class="btn sh-go" type="button" data-unlock>이어서 읽기</button>' +
       '<p class="sh-note">아래 세 장은 무료로 먼저 보여 드려요</p></div>';
   }
@@ -1382,7 +1396,7 @@
       '<div style="height:120px"></div>';
 
     document.getElementById("resultBody").innerHTML = free + locked + closing;
-    document.querySelectorAll("[data-unlock]").forEach(function (b) { b.addEventListener("click", openSheet); });
+    document.querySelectorAll("[data-unlock]").forEach(function (b) { b.addEventListener("click", openGate); });
     requestAnimationFrame(function () { setTimeout(function () {
       document.querySelectorAll(".bar .fill").forEach(function (f) { f.style.width = f.dataset.w + "%"; });
     }, 120); });
@@ -1484,7 +1498,7 @@
       '<div class="disclaimer"><b>안내</b>이 풀이는 참고용이에요. 특정 결과를 보장하지 않으며, 건강·재정의 중요한 결정은 전문가와 상의해 주세요. 마음이 많이 힘들 땐 자살예방상담전화 109(24시간)에서 이야기를 들어 줘요.</div></section><div style="height:120px"></div>';
     document.getElementById("resultBody").innerHTML = free + locked + closing;
     voWatch(document.getElementById("resultBody"));
-    document.querySelectorAll("[data-unlock]").forEach(function (b) { b.addEventListener("click", openSheet); });
+    document.querySelectorAll("[data-unlock]").forEach(function (b) { b.addEventListener("click", openGate); });
     requestAnimationFrame(function () { setTimeout(function () { document.querySelectorAll(".ny-area .fill").forEach(function (f) { f.style.width = f.dataset.w + "%"; }); }, 120); });
   }
   /* ---------- 궁합 결과 ---------- */
@@ -1555,12 +1569,33 @@
       '<div class="disclaimer"><b>안내</b>이 풀이는 참고용이에요. 특정 결과를 보장하지 않으며, 관계의 중요한 결정은 두 사람의 대화로 정해 주세요. 마음이 많이 힘들 땐 자살예방상담전화 109(24시간)에서 이야기를 들어 줘요.</div></section><div style="height:120px"></div>';
     document.getElementById("resultBody").innerHTML = free + locked + closing;
     voWatch(document.getElementById("resultBody"));
-    document.querySelectorAll("[data-unlock]").forEach(function (b) { b.addEventListener("click", openSheet); });
+    document.querySelectorAll("[data-unlock]").forEach(function (b) { b.addEventListener("click", openGate); });
     requestAnimationFrame(function () { setTimeout(function () { document.querySelectorAll(".bar .fill").forEach(function (f) { f.style.width = f.dataset.w + "%"; }); }, 120); });
   }
-  document.getElementById("unlockBtn").addEventListener("click", openSheet);
+  document.getElementById("unlockBtn").addEventListener("click", openGate);
 
   /* ---------- 결제 시트 (흐름만 보여 줌) ---------- */
+  /* 이어서 읽기 → 바로 결제창이 아니라 '못다 한 이야기' 팝업을 먼저 보여 줍니다. (호리식: 결제를 '이어 듣기'로 말하기) */
+  function openGate() {
+    var back = document.createElement("div");
+    back.className = "sheet-back";
+    back.innerHTML = '<div class="sheet pad gate" role="dialog" aria-modal="true" aria-label="이어서 읽기"><div class="grab"></div>' +
+      '<div class="gate-ic" aria-hidden="true">' + LOCK_SVG + '</div>' +
+      '<h2 class="gate-title">아직 말씀드리지 못한 이야기가 있어요</h2>' +
+      '<p class="gate-sub">입력하신 정보와 지금까지의 풀이는 그대로 저장돼 있으니 걱정 마세요.</p>' +
+      '<div class="gate-card"><b>' + iga(PR().who) + ' 끝까지 이어서 들려 드려요</b>' +
+      '<span>짚어 둔 달과 그때의 반응, 남은 장 전부 · 웹 + PDF</span>' +
+      '<button class="btn" type="button" id="gateGo">이어서 듣기 · ' + PR().price + '</button></div>' +
+      '<button class="skip" type="button" id="gateClose">무료 풀이 마저 보기</button></div>';
+    document.body.appendChild(back);
+    function close() { back.remove(); document.removeEventListener("keydown", onKey); }
+    function onKey(e) { if (e.key === "Escape") close(); }
+    document.addEventListener("keydown", onKey);
+    back.querySelector("#gateClose").addEventListener("click", close);
+    back.addEventListener("click", function (e) { if (e.target === back) close(); });
+    back.querySelector("#gateGo").addEventListener("click", function () { close(); openSheet(); });
+    back.querySelector("#gateGo").focus();
+  }
   function openSheet() {
     var back = document.createElement("div");
     back.className = "sheet-back";
