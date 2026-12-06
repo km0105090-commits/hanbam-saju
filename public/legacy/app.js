@@ -91,7 +91,7 @@
     document.getElementById("pTitle").textContent = C.title;
     document.getElementById("v-intro").setAttribute("aria-label", C.title);
     document.getElementById("qWho").textContent = C.who;
-    document.querySelectorAll(".price-now").forEach(function (el) { el.textContent = C.price; });
+    tsPriceNow();
     document.querySelectorAll(".face-img").forEach(function (im) { im.src = C.face; });
     document.getElementById("film").innerHTML = C.film || ORIG.film;
     document.getElementById("heroFx").innerHTML = C.fx || ORIG.heroFx;
@@ -1266,7 +1266,7 @@
     CUR = PRODS[s.prod] ? s.prod : "love"; var LIFE = CUR === "life";
     if (CUR === "match" && s.pbirth) return renderMatch(s);
     if (CUR === "newyear") return renderNY(s);
-    document.querySelectorAll(".price-now").forEach(function (el) { el.textContent = PR().price; });
+    tsPriceNow();
     var P = pillarsOf(s.birth, s.time, s.cal, s.leap, s.sj);
     var me = DAY[P.day[0]], meKo = ST_KO[P.day[0]] + EL_KO[ST_EL[P.day[0]]];
     var cnt = [0, 0, 0, 0, 0], total = 0;
@@ -1374,7 +1374,7 @@
       var card = i === 1 ? '<div class="unlock-card cw-price"><div class="cw-price-top"><small>' + PR().who + '의</small><b>' + PR().title.replace("2027 ", "") + '</b></div>' +
         '<h4>' + PR().title + ' 전체 풀이</h4><ul class="cw-check">' + PR().toc.map(function (t) { return '<li>' + t[1] + '</li>'; }).join("") + '</ul>' +
         '<img class="cw-price-face" src="' + PR().hero + '" alt="">' +
-        '<div class="cw-price-row"><span>전체 풀이 복채</span><b>' + PR().price + '</b></div>' +
+        '<div class="cw-price-row"><span>전체 풀이 복채</span><b>' + tsPriceHTML(CUR) + '</b></div>' +
         '<button class="btn" type="button" data-unlock style="width:100%">전체 풀이 열기</button></div>' : "";
       if (l[0] === 10) card += teaseC;
       return card + '<div class="locked-sec"><div class="r-sec-head"><h3>' + l[1] + '</h3><span class="badge lock">' + LOCK_SVG + String(l[0]).padStart(2, "0") + '</span></div><p class="first' + (l[0] === 6 ? ' tease-line' : '') + '">' + l[2] + '</p><div class="blur" aria-hidden="true">' + l[3] + '</div></div>';
@@ -1429,7 +1429,7 @@
     return { P: P, me: me, cnt: cnt, months: months, best: best, low: low, areas: areas, yr: yr, luck: minI };
   }
   function renderNY(s) {
-    document.querySelectorAll(".price-now").forEach(function (el) { el.textContent = PR().price; });
+    tsPriceNow();
     var C = nyCalc(s), P = C.P, name = esc(s.name), meKo = ST_KO[P.day[0]] + EL_KO[C.me];
     var today = new Date(), dstr = today.getFullYear() + "." + String(today.getMonth() + 1).padStart(2, "0") + "." + String(today.getDate()).padStart(2, "0");
     function cell(stem, isStem) {
@@ -1493,7 +1493,7 @@
   }
   /* ---------- 궁합 결과 ---------- */
   function renderMatch(s) {
-    document.querySelectorAll(".price-now").forEach(function (el) { el.textContent = PR().price; });
+    tsPriceNow();
     var A = pillarsOf(s.birth, s.time, s.cal, s.leap, s.sj), B = pillarsOf(s.pbirth, s.ptime, s.pcal, s.pleap, s.psj), name = esc(s.name), pn = esc(s.pname);
     var today = new Date(), dstr = today.getFullYear() + "." + String(today.getMonth() + 1).padStart(2, "0") + "." + String(today.getDate()).padStart(2, "0");
     function cell(stem, isStem) {
@@ -1564,6 +1564,76 @@
   }
   document.getElementById("unlockBtn").addEventListener("click", openSheet);
 
+  /* ---------- 타임세일: 일정은 src/config/timesale.ts, 지금 값은 /api/timesale 에서 받아요 ---------- */
+  var TS = { sales: {}, upcoming: [], skew: 0, loaded: false, onChange: null, loading: false };
+  function WON0(n) { return n.toLocaleString("ko-KR") + "원"; }
+  function tsNow() { return Date.now() + (TS ? TS.skew : 0); }
+  function tsBase(id) { return Number(PRODS[id].price.replace(/[^0-9]/g, "")); }
+  function SALE(id) { var s = TS && TS.sales[id]; return s && Date.parse(s.end) > tsNow() ? s : null; }
+  function PRICE(id) { var s = SALE(id); return s ? s.salePrice : tsBase(id); }
+  function tsParts(s) { var ms = Math.max(0, Date.parse(s.end) - tsNow()), t = Math.floor(ms / 1000);
+    return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(function (x) { return String(x).padStart(2, "0"); }); }
+  function tsDigits(s) { return tsParts(s).map(function (p) { return '<i>' + p[0] + '</i><i>' + p[1] + '</i>'; }).join('<b>:</b>'); }
+  function tsWhen(iso, isEnd) { var t = Date.parse(iso) + 9 * 3600000, k = new Date(t), h = k.getUTCHours(), mi = k.getUTCMinutes(), tm;
+    if (isEnd && h === 0 && mi === 0) { k = new Date(t - 1); tm = "밤 12시"; } /* 0시에 끝나면 "전날 밤 12시"로 */
+    else tm = h === 0 && !mi ? "0시" : (h < 12 ? "오전 " : "오후 ") + (h % 12 || 12) + "시" + (mi ? " " + mi + "분" : "");
+    return (k.getUTCMonth() + 1) + "월 " + k.getUTCDate() + "일(" + "일월화수목금토"[k.getUTCDay()] + ") " + tm; }
+  /* 가격 표시: 세일 중이면 원래 가격 줄 긋고 할인가 + 남은 시간 */
+  function tsPriceHTML(id, timer) {
+    var s = SALE(id); if (!s) return WON0(tsBase(id));
+    return '<s class="ts-was">' + WON0(s.price) + '</s><em class="ts-pct">' + s.percent + '%</em>' + WON0(s.salePrice) +
+      (timer ? '<span class="ts-mini"><span data-ts-text="' + id + '">' + tsParts(s).join(":") + '</span> 남음</span>' : '');
+  }
+  function tsPriceNow() { if (!PRODS[CUR]) return; document.querySelectorAll(".price-now").forEach(function (el) { el.innerHTML = tsPriceHTML(CUR, true); }); }
+  function tsEmblem(s) { return '<span class="ts-emb ts-emb-' + s.emblem + '" aria-label="' + s.percent + '% 할인"><b>' + s.percent + '<small>%</small></b></span>'; }
+  function tsBand() {
+    var home = document.querySelector(".cw-home"); if (!home) return;
+    var band = document.getElementById("tsBand");
+    if (!band) { band = document.createElement("section"); band.id = "tsBand"; band.className = "ts-band"; band.setAttribute("aria-label", "타임세일");
+      var head = home.querySelector(".cw-sec-head"); home.insertBefore(band, head ? head.nextSibling : home.firstChild); }
+    var list = Object.keys(TS.sales).map(function (k) { return SALE(k); }).filter(Boolean);
+    var next = TS.upcoming.filter(function (u) { return Date.parse(u.start) > tsNow() && PRODS[u.product]; })[0];
+    if (!list.length && !next) { band.hidden = true; return; }
+    band.hidden = false;
+    band.innerHTML = list.map(function (s) {
+      var P = PRODS[s.product];
+      return '<div class="ts-card ts-' + s.emblem + '">' +
+        '<div class="ts-top"><span class="ts-live"><i></i>TIME SALE</span><b>' + s.label + '</b></div>' +
+        '<div class="ts-clock" role="timer" aria-label="세일 남은 시간"><span class="ts-digits" data-ts-left="' + s.product + '">' + tsDigits(s) + '</span><small>남은 시간 · ' + tsWhen(s.end, true) + '까지</small></div>' +
+        '<div class="ts-bar"><i data-ts-bar="' + s.product + '"></i></div>' +
+        '<button type="button" class="ts-item" data-prod="' + s.product + '"><span class="ts-face"><img src="' + P.face + '" alt="">' + tsEmblem(s) + '</span>' +
+          '<span class="ts-info"><small>' + P.who + '의</small><b>' + P.title + '</b><span class="ts-price">' + tsPriceHTML(s.product) + '</span></span>' +
+          '<span class="ts-go">보러 가기</span></button></div>';
+    }).join("") +
+      (next ? '<p class="ts-next"><span>' + (list.length ? "다음 타임세일" : "타임세일 예고") + '</span>' + tsWhen(next.start) + '부터 · ' + PRODS[next.product].who + '의 ' + PRODS[next.product].title + ' <em>' + next.percent + '%</em></p>' : '');
+    band.querySelectorAll("[data-prod]").forEach(function (b) { b.addEventListener("click", function () { openProduct(b.dataset.prod); }); });
+    tsTick();
+  }
+  function tsApply() {
+    var cat = document.querySelector('.cats [aria-pressed="true"]');
+    if (document.getElementById("cards")) renderCards(cat ? cat.dataset.cat : "all");
+    tsBand(); tsPriceNow();
+    var row = document.querySelector(".cw-price-row b"); if (row && PRODS[CUR]) row.innerHTML = tsPriceHTML(CUR);
+    if (TS.onChange) TS.onChange();
+  }
+  function tsTick() {
+    var ended = false;
+    document.querySelectorAll("[data-ts-left]").forEach(function (el) { var s = SALE(el.dataset.tsLeft); if (s) el.innerHTML = tsDigits(s); else ended = true; });
+    document.querySelectorAll("[data-ts-text]").forEach(function (el) { var s = SALE(el.dataset.tsText); if (s) el.textContent = tsParts(s).join(":"); else ended = true; });
+    document.querySelectorAll("[data-ts-bar]").forEach(function (el) { var s = SALE(el.dataset.tsBar); if (!s) return;
+      var a = Date.parse(s.start), b = Date.parse(s.end); el.style.width = Math.max(0, Math.min(100, (b - tsNow()) / (b - a) * 100)) + "%"; });
+    var next = TS.upcoming[0]; if (next && Date.parse(next.start) <= tsNow()) ended = true;
+    if (ended) tsLoad();
+  }
+  function tsLoad() {
+    if (TS.loading) return; TS.loading = true;
+    var q = location.search.match(/[?&]at=([^&]+)/);
+    fetch("/api/timesale" + (q ? "?at=" + q[1] : ""), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+      TS.skew = Date.parse(d.now) - Date.now(); TS.sales = {}; (d.sales || []).forEach(function (s) { if (PRODS[s.product]) TS.sales[s.product] = s; });
+      TS.upcoming = d.upcoming || []; TS.loaded = true; tsApply();
+    }).catch(function () {}).then(function () { setTimeout(function () { TS.loading = false; }, 5000); });
+  }
+
   /* ---------- 결제 시트 (흐름만 보여 줌) ---------- */
   /* 3단 묶음. 서버 가격표(src/config/products.ts 의 BUNDLES)와 같아야 해요. */
   var BUNDLES = {
@@ -1576,10 +1646,13 @@
   var PNUM = function (id) { return Number(PRODS[id].price.replace(/[^0-9]/g, "")); };
   function openSheet() {
     var id = PRODS[CUR] ? CUR : "love", bs = BUNDLES[id] || BUNDLES.love;
-    var tiers = [[id, [id], PNUM(id)]].concat(bs).map(function (t, i) {
+    /* 단품은 타임세일 중이면 할인가 (서버도 같은 일정으로 금액을 확인해요) */
+    function perk0() { var sl = SALE(id); return sl ? '<span class="ts-perk">⏱ 타임세일 ' + sl.percent + '% · <span data-ts-text="' + id + '">' + tsParts(sl).join(":") + '</span> 남음</span>' : "11개 장 · 웹 + PDF"; }
+    function price0() { var sum = PNUM(id), p = PRICE(id), off = Math.round((1 - p / sum) * 100); return (off > 0 ? '<span><em>' + off + '%</em> <s>' + WON(sum) + '</s></span>' : '') + '<b>' + WON(p) + '</b>'; }
+    var tiers = [[id, [id], PRICE(id)]].concat(bs).map(function (t, i) {
       var sum = t[1].reduce(function (a, k) { return a + PNUM(k); }, 0), off = Math.round((1 - t[2] / sum) * 100);
       var names = t[1].map(function (k) { return PRODS[k].title; }).join(" + ");
-      var perk = i === 0 ? "11개 장 · 웹 + PDF" : "같이 보면 겹치는 부분까지 이어서 풀어 드려요";
+      var perk = i === 0 ? perk0() : "같이 보면 겹치는 부분까지 이어서 풀어 드려요";
       return '<label class="tier"><input type="radio" name="tier" value="' + t[0] + '" data-amt="' + t[2] + '"' + (i === 0 ? " checked" : "") + '>' +
         '<span class="tier-main"><b>' + (i === 1 ? '<span class="tier-flag">추천</span>' : '') + (i === 0 ? PRODS[id].who + '의 ' + PRODS[id].title : i === 1 ? names : names.split(" + ").length + '개 한 번에 · 깊이 보기') + '</b><span>' + (i === 2 ? names : perk) + '</span></span>' +
         '<span class="tier-price">' + (off > 0 ? '<span><em>' + off + '%</em> <s>' + WON(sum) + '</s></span>' : '') + '<b>' + WON(t[2]) + '</b></span></label>';
@@ -1616,7 +1689,9 @@
     all.addEventListener("change", function () { ags.forEach(function (a) { a.checked = all.checked; }); sync(); });
     ags.forEach(function (a) { a.addEventListener("change", sync); });
     pay.addEventListener("click", function () { back.querySelector("#sheetMsg").hidden = false; });
-    function close() { back.remove(); document.removeEventListener("keydown", onKey); }
+    TS.onChange = function () { var t0 = back.querySelector(".tier"); if (!t0) return;
+      t0.querySelector("input").dataset.amt = PRICE(id); t0.querySelector(".tier-price").innerHTML = price0(); t0.querySelector(".tier-main > span").innerHTML = perk0(); sync(); };
+    function close() { back.remove(); document.removeEventListener("keydown", onKey); TS.onChange = null; }
     function onKey(e) { if (e.key === "Escape") close(); }
     document.addEventListener("keydown", onKey);
     back.querySelector("#closeSheet").addEventListener("click", close);
@@ -1641,12 +1716,13 @@
   function renderCards(cat) {
     var list = PRODUCTS.filter(function (p) { return cat === "all" || p.cat === cat; });
     document.getElementById("cards").innerHTML = list.map(function (p) {
-      return '<button type="button" class="pcard cwc' + (p.live ? "" : " soon") + '" data-prod="' + p.id + '">' +
+      return '<button type="button" class="pcard cwc' + (p.live ? "" : " soon") + (p.live && SALE(p.id) ? " on-sale" : "") + '" data-prod="' + p.id + '">' +
         '<span class="thumb"><img src="' + IMG_SITE[p.img] + '" alt="" loading="lazy" style="object-position:' + (p.pos || "50% 20%") + '"><span class="cwc-frame" aria-hidden="true"></span>' +
           (p.live ? (p.badge ? '<span class="cwc-badge">' + p.badge + '</span>' : '') : '<span class="cwc-badge soon">준비 중</span>') +
+          (p.live && SALE(p.id) ? tsEmblem(SALE(p.id)) : '') +
           '<span class="cwc-name">' + (p.who ? "<small>" + p.who + "의</small>" : "") + '<b>' + p.title.replace("2027 ", "") + '</b></span></span>' +
         '<span class="txt"><span class="sub">' + p.sub + '</span>' +
-          '<span class="price">' + (p.live ? p.price + '<i>미리보기 무료</i>' : '곧 열려요') + '</span></span></button>';
+          '<span class="price">' + (p.live ? tsPriceHTML(p.id, true) + (SALE(p.id) ? '' : '<i>미리보기 무료</i>') : '곧 열려요') + '</span></span></button>';
     }).join("");
     document.querySelectorAll("#cards [data-prod]").forEach(function (b, k) { b.style.setProperty("--d", (k % 2) * 90 + "ms"); b.addEventListener("click", function () { openProduct(b.dataset.prod); }); });
     reveal(document.querySelectorAll("#cards .pcard, .cw-band, .cw-rev, .cw-home .cw-sec-head"));
@@ -1728,6 +1804,7 @@
   }); });
   document.querySelectorAll("[data-src2]").forEach(function (im) { im.src = IMG_SITE[im.dataset.src2]; });
   renderCards("all");
+  tsLoad(); setInterval(tsTick, 1000);
   document.getElementById("drawerProducts").innerHTML = PRODUCTS.map(function (p) {
     return '<li><button type="button" data-dprod="' + p.id + '">' + (p.who ? p.who + "의 " : "") + p.title + (p.live ? "" : "<span>준비 중</span>") + '</button></li>'; }).join("");
   var drawer = document.getElementById("drawer");

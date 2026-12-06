@@ -14,6 +14,7 @@
 - `src/app/api/saju` — 만세력 계산 API (AI 풀이 생성 때 사용)
 - `src/app/api/payments/confirm` — 토스페이먼츠 결제 승인 뼈대 (아직 화면과 미연결)
 - `src/config/products.ts` — 상품·가격표. 결제 금액은 서버에서 이 표로 검증.
+- `src/config/timesale.ts` — 타임세일 일정(순환 세일·특별 세일, 할인율). 화면 배지·카운트다운과 결제 금액 검증이 모두 이 표를 따라요.
 - `public/media/` — 그림(jpg), 달래 목소리(mp3, 1.17배속)
 - `docs/` — 기획서, 상품별 AI 프롬프트, 오픈 안내서
 

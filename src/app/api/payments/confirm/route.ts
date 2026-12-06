@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { priceOf } from "@/config/products";
+import { acceptablePrices } from "@/config/timesale";
 
 /**
  * 토스페이먼츠 결제 승인 (아직 화면과 연결 전인 뼈대)
@@ -19,8 +20,11 @@ export async function POST(req: Request) {
     amount: number;
     productId: string; // 단품(love 등) 또는 묶음(love-2 등)
   };
+  // 단품은 타임세일가도 인정 (src/config/timesale.ts), 묶음은 상품표 가격 그대로
+  const single = acceptablePrices(productId);
   const price = priceOf(productId);
-  if (price === null || price !== amount) {
+  const ok = single.length ? single.includes(amount) : price !== null && price === amount;
+  if (!ok) {
     return NextResponse.json({ error: "결제 금액이 상품 가격과 달라요." }, { status: 400 });
   }
   const res = await fetch("https://api.tosspayments.com/v1/payments/confirm", {
