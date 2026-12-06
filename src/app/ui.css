@@ -217,3 +217,9 @@ body { color: var(--tx); font-family: var(--sans); font-size: 15px; line-height:
 .cw-sheet { color-scheme: light; }
 .cw-sheet input[type="checkbox"] { accent-color: #111; }
 #v-result .unlock-card.cw-price::before, #v-result .unlock-card.cw-price::after { content: none; display: none; }
+
+/* 로고: 초승달 + 붉은 별 (2026-12 교체) */
+.brand { font-family: var(--serif); font-weight: 600; font-size: 18px; letter-spacing: -.01em; gap: 8px; align-items: center; }
+.brand .logo-mark { width: 22px; height: 22px; flex: none; color: currentColor; display: block; }
+.cw-foot .brand { font-size: 15px; }
+.cw-foot .brand .logo-mark { width: 18px; height: 18px; }
