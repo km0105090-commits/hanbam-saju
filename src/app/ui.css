@@ -266,3 +266,12 @@ body { color: var(--tx); font-family: var(--sans); font-size: 15px; line-height:
 }
 .pcard.cwc .thumb, .pcard.cwc:nth-child(even) .thumb { order: 0 !important; grid-column: 1; grid-row: 1; }
 .pcard.cwc .txt, .pcard.cwc:nth-child(even) .txt { order: 1 !important; grid-column: 2; grid-row: 1; }
+
+/* 타임세일 표시를 목록 모양에 맞춤: 상품 줄에서는 색깔 스티커 대신 가격 옆 할인율만 */
+.pcard.cwc .ts-emb { display: none !important; }
+.pcard.cwc.on-sale .thumb { box-shadow: none !important; }
+.ts-face .ts-emb { right: -4px; top: -4px; transform: none; width: auto; height: auto; padding: 2px 5px; border-radius: 4px; background: var(--accent); }
+.ts-face .ts-emb::before { content: none !important; }
+.ts-face .ts-emb b { font-size: 11px !important; margin: 0 !important; }
+.ts-face .ts-emb small { font-size: 9px !important; }
+.ts-face .ts-emb-tag { transform: none; }
