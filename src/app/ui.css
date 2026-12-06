@@ -223,3 +223,46 @@ body { color: var(--tx); font-family: var(--sans); font-size: 15px; line-height:
 .brand .logo-mark { width: 22px; height: 22px; flex: none; color: currentColor; display: block; }
 .cw-foot .brand { font-size: 15px; }
 .cw-foot .brand .logo-mark { width: 18px; height: 18px; }
+
+/* ===== 모바일 기준 정리 (2026-12): 템플릿 같은 카드 그리드 → 앱 같은 목록 ===== */
+/* 상품: 왼쪽 그림 + 오른쪽 글. 그림 위 글씨·그라데이션·배지 스티커를 없애고 글은 그림 밖으로 */
+#cards { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 0 !important; margin-top: 4px; }
+.pcard.cwc, .pcard.cwc:nth-child(even) { position: relative; display: grid !important; grid-template-columns: 96px minmax(0,1fr) !important; column-gap: 14px; align-items: start;
+  padding: 16px 0; border-bottom: 1px solid var(--bd); text-align: left; }
+.pcard.cwc:last-child { border-bottom: 0; }
+.pcard.cwc .thumb, .pcard.cwc:nth-child(even) .thumb { position: static; width: 96px; aspect-ratio: 1 / 1; border-radius: 6px; margin: 0; overflow: hidden; }
+.pcard.cwc .thumb img { border-radius: 6px; }
+.pcard.cwc .thumb::after { content: none !important; display: none !important; }
+.pcard.cwc:hover .thumb img { transform: none; }
+.cwc-name { position: absolute !important; left: 110px !important; right: 0 !important; top: 16px !important; bottom: auto !important;
+  display: flex !important; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+.cwc-name small { order: 2; font-size: 12px; color: var(--tx-3); opacity: 1; margin: 0; }
+.pcard.cwc b, .pcard.cwc.soon b, .cwc-name b { order: 1; font-family: var(--sans) !important; font-size: 16px !important; font-weight: 700; letter-spacing: -.02em; color: var(--tx) !important; text-shadow: none !important; }
+.pcard.cwc .txt { padding-top: 26px; gap: 6px; margin: 0; }
+.pcard.cwc .sub { font-size: 13.5px; line-height: 1.5; }
+.pcard.cwc .price { font-size: 15px; }
+.cwc-badge { position: absolute !important; left: auto !important; right: 0 !important; top: 17px !important; padding: 0; background: none !important; color: var(--accent) !important; font-size: 11px; font-weight: 600; border-radius: 0; }
+.cwc-badge.soon { color: var(--tx-3) !important; }
+.pcard.cwc.soon b { color: var(--tx-2) !important; }
+.pcard.cwc.soon .thumb img { filter: grayscale(.6) brightness(.7); }
+/* 줄 단위로 나오니 떠오르는 효과도 끔 */
+#cards .pcard.rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* 섹션 머리: 시처럼 쓴 부제 빼고 제목만 */
+.cw-home > .cw-sec-head span { display: none; }
+.cw-sec-head h2 { font-size: 18px; }
+
+/* 후기: 금색 별 다섯 개는 광고처럼 보여서 뺌 */
+.cw-rev-row b { display: none; }
+.cw-rev-row article { flex-basis: 82%; border-radius: 8px; }
+
+/* 오늘의 운세 띠: 카드 대신 위아래 선 */
+.cw-band { border-radius: 0 !important; border-left: 0 !important; border-right: 0 !important; background: transparent !important; padding-left: 0 !important; padding-right: 0 !important; }
+
+/* 큰 화면도 휴대폰 모양을 기본으로, 목록만 2줄 */
+@media (min-width: 900px) {
+  #cards { grid-template-columns: repeat(2, minmax(0,1fr)) !important; column-gap: 32px !important; }
+  .pcard.cwc:nth-last-child(2) { border-bottom: 0; }
+}
+.pcard.cwc .thumb, .pcard.cwc:nth-child(even) .thumb { order: 0 !important; grid-column: 1; grid-row: 1; }
+.pcard.cwc .txt, .pcard.cwc:nth-child(even) .txt { order: 1 !important; grid-column: 2; grid-row: 1; }
