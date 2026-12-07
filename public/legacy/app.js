@@ -443,7 +443,7 @@
     voStop();
     var vMain = typeof S.vo === "function" ? S.vo() : S.vo, vPre = [FL.sayVo, S.voPre ? S.voPre() : null].filter(function (x) { return x && VOXD[x]; });
     FL.sayVo = null; if (vMain && !VOXD[vMain]) vMain = null;
-    if ((vMain || vPre.length) && !voCan()) voGate();
+    if ((vMain || vPre.length) && !voCan() && !VO.gated) voGate();
     var useVo = vMain && voCan(), off = 0; vPre.forEach(function (x) { off += (VOXD[x].d + .25) * 1000; });
     var L = flLineHTML(S.line(), useVo ? { off: off, s: VOXD[vMain].s } : null);
     if (voCan() && (vMain || vPre.length)) voPlay(vPre.concat(vMain ? [vMain] : []), true); else if (!SBG || SBG === "hero") speak(L.ms + 120);
@@ -556,7 +556,7 @@
     var el = VO.el || (VO.el = new Audio()); el.preload = "auto";
     if (el.dataset.k !== key) { el.src = VOX[key]; el.dataset.k = key; }
     voWire(el); VO.priming = false; el.muted = false; try { el.currentTime = 0; } catch (e) {}
-    var p = el.play(); if (p && p.catch) p.catch(function () { SPEAK.live = false; voDuck(false); if (VO.flow) voGate(); });
+    var p = el.play(); if (p && p.catch) p.catch(function (e) { SPEAK.live = false; voDuck(false); /* 자동재생이 막혔을 때만 한 번 "눌러 주세요". 소리 파일이 없거나 못 읽으면 글자만으로 계속 */ if (VO.flow && e && e.name === "NotAllowedError" && !VO.gated) voGate(); });
     voDuck(true); SPEAK.live = !!VO.an;
     if (!VO.an) (VOXD[key] ? VOXD[key].s : []).forEach(function (a) { VO.timers.push(setTimeout(function () { speak((a[1] - a[0]) * 1000); }, a[0] * 1000)); });
     el.onended = function () { SPEAK.live = false; SPEAK.until = 0; if (done) VO.timers.push(setTimeout(done, 90)); else { voDuck(false); voNextQ(); } };
@@ -587,7 +587,7 @@
     if (document.querySelector(".fl-tap")) return;
     var g = document.createElement("button"); g.type = "button"; g.className = "fl-tap"; g.setAttribute("aria-label", "화면을 눌러 시작하기");
     g.innerHTML = '<span class="fl-tap-in"><span class="fl-tap-ring"></span><b>화면을 눌러 주세요</b><small>' + iga(FC().who) + ' 기다리고 있어요</small></span>';
-    g.addEventListener("click", function () { voUnlock(); bgmStart(); g.classList.add("go"); setTimeout(function () { g.remove(); }, 450); flGo(FL.i); });
+    g.addEventListener("click", function () { VO.gated = true; voUnlock(); bgmStart(); g.classList.add("go"); setTimeout(function () { g.remove(); }, 450); flGo(FL.i); });
     document.body.appendChild(g);
   }
   function voLevel() { if (!VO.an || !VO.el || VO.el.paused) return -1; VO.an.getByteTimeDomainData(VO.buf); var s = 0; for (var i = 0; i < VO.buf.length; i++) { var d = (VO.buf[i] - 128) / 128; s += d * d; } return Math.min(1, Math.sqrt(s / VO.buf.length) * 5.5); }
