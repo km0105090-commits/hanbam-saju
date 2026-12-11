@@ -12,7 +12,12 @@
   - 엔진을 고치면 반드시 `npm test` 를 돌리고, 새 규칙에는 테스트를 추가하세요.
 - `src/app/page.tsx` + `src/legacy/markup.ts` + `public/legacy/app.js` — claude.ai 에서 만든 샘플 화면을 그대로 옮긴 것. 화면 문구·흐름은 여기 있어요. 점차 React 컴포넌트로 옮길 예정.
 - `src/app/api/saju` — 만세력 계산 API (AI 풀이 생성 때 사용)
-- `src/app/api/payments/confirm` — 토스페이먼츠 결제 승인 뼈대 (아직 화면과 미연결)
+- 결제 (토스페이먼츠 결제위젯, 자세한 건 `docs/결제_연동_안내.md`)
+  - 결제 시트(app.js) → `api/orders`(주문 생성, 금액은 서버가 정함) → `/checkout`(토스 위젯) → `/checkout/success` → `api/payments/confirm`(승인)
+  - `src/lib/orders/policy.ts` — 환불 계산·열람 권한. `/refund` 페이지와 규칙이 같아야 해요. 바꾸면 `tests/orders.test.ts` 도.
+  - `src/lib/orders/store.ts` — 주문 기록(지금은 `.data/orders.json` 파일, 오픈 전 DB로 교체 필요)
+  - 선물하기 `/gift/[코드]`, 운영자 화면 `/admin`(주문 목록·환불 버튼, 비밀번호 `ADMIN_PASSWORD`)
+- `src/config/business.ts`·`src/config/privacy.ts` — 사업자 정보, 개인정보처리방침의 위탁·국외 이전 업체
 - `src/config/products.ts` — 상품·가격표. 결제 금액은 서버에서 이 표로 검증.
 - `src/config/timesale.ts` — 타임세일 일정(순환 세일·특별 세일, 할인율). 화면 배지·카운트다운과 결제 금액 검증이 모두 이 표를 따라요.
 - `public/media/` — 그림(jpg), 달래 목소리(mp3, 1.17배속)
@@ -25,5 +30,5 @@
 
 ## 명령
 - `npm run dev` — 개발 서버 (http://localhost:3000)
-- `npm test` — 만세력 정확도 테스트
+- `npm test` — 만세력·타임세일·주문/환불 규칙 테스트
 - `npm run build` — 배포 전 점검
