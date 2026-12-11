@@ -1668,9 +1668,9 @@
       '<div class="cw-field"><label>결제수단</label><div class="paym" role="radiogroup" aria-label="결제 수단">' + ["카카오페이", "네이버페이", "토스페이", "카드·계좌이체"].map(function (m, i) {
         return '<label><input type="radio" name="paym"' + (i === 0 ? " checked" : "") + '><span>' + m + '</span></label>'; }).join("") + '</div></div>' +
       '<div class="agree"><label class="all"><input type="checkbox" id="ag-all"><span>아래 내용에 모두 동의해요</span></label>' +
-      '<label><input type="checkbox" class="ag"><span>[필수] 이용약관에 동의해요</span></label>' +
+      '<label><input type="checkbox" class="ag"><span>[필수] 이용약관에 동의해요 <a class="ag-view" href="/terms" target="_blank" rel="noopener">보기</a></span></label>' +
       '<label><input type="checkbox" class="ag"><span>[필수] 개인정보 수집·이용(생년월일시, 휴대폰 번호)에 동의해요</span></label>' +
-      '<label><input type="checkbox" class="ag"><span>[필수] 디지털 콘텐츠라 풀이 제공이 시작되면 청약철회가 제한된다는 점을 확인했어요</span></label></div>' +
+      '<label><input type="checkbox" class="ag"><span>[필수] 디지털 콘텐츠라 풀이를 열어 본 뒤에는 청약철회가 제한된다는 점을 확인했어요 <a class="ag-view" href="/refund" target="_blank" rel="noopener">환불 규정</a></span></label></div>' +
       '<button class="btn" type="button" id="payBtn" disabled>결제하기</button>' +
       '<p class="sheet-msg" id="sheetMsg" hidden>샘플 화면이라 여기까지만 보여 드려요. 실제 사이트에서는 토스 결제창이 열리고, 나머지 장이 한 장씩 채워져요.</p>' +
       '<button class="skip" type="button" id="closeSheet">닫기</button></div>';
