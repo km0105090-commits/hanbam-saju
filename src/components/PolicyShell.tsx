@@ -2,13 +2,13 @@ import Link from "next/link";
 import { BUSINESS, biz } from "@/config/business";
 import "@/app/policy.css";
 
-/** 이용약관·환불 규정 페이지가 같이 쓰는 틀 (위쪽 탭 + 아래쪽 사업자 정보). */
+/** 이용약관·환불 규정·개인정보처리방침 페이지가 같이 쓰는 틀 (위쪽 탭 + 아래쪽 사업자 정보). */
 export default function PolicyShell({
   current,
   title,
   children,
 }: {
-  current: "terms" | "refund";
+  current: "terms" | "refund" | "privacy";
   title: string;
   children: React.ReactNode;
 }) {
@@ -22,6 +22,7 @@ export default function PolicyShell({
         <nav className="pol-tabs" aria-label="약관">
           <Link href="/terms" aria-current={current === "terms" ? "page" : undefined}>이용약관</Link>
           <Link href="/refund" aria-current={current === "refund" ? "page" : undefined}>환불 규정</Link>
+          <Link href="/privacy" aria-current={current === "privacy" ? "page" : undefined}>개인정보</Link>
         </nav>
       </header>
 
@@ -45,7 +46,7 @@ export default function PolicyShell({
           {b.kakao ? ` · 카카오톡 ${b.kakao}` : ""} · {b.hours}
         </p>
         <p className="pol-foot-links">
-          <Link href="/terms">이용약관</Link> · <Link href="/refund">환불 규정</Link> · <Link href="/">홈으로</Link>
+          <Link href="/terms">이용약관</Link> · <Link href="/refund">환불 규정</Link> · <Link href="/privacy"><strong>개인정보처리방침</strong></Link> · <Link href="/">홈으로</Link>
         </p>
       </footer>
     </div>

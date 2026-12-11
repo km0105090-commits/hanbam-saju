@@ -1634,7 +1634,7 @@
     }).catch(function () {}).then(function () { setTimeout(function () { TS.loading = false; }, 5000); });
   }
 
-  /* ---------- 결제 시트 (흐름만 보여 줌) ---------- */
+  /* ---------- 결제 시트 → /api/orders 로 주문 만들고 → /checkout (토스 결제위젯) ---------- */
   /* 3단 묶음. 서버 가격표(src/config/products.ts 의 BUNDLES)와 같아야 해요. */
   var BUNDLES = {
     love: [["love-2", ["love", "match"], 44900], ["love-3", ["love", "match", "newyear"], 59900]],
@@ -1642,6 +1642,7 @@
     newyear: [["newyear-2", ["newyear", "love"], 41900], ["newyear-3", ["newyear", "love", "life"], 64900]],
     life: [["life-2", ["life", "newyear"], 52900], ["life-3", ["life", "newyear", "love"], 64900]]
   };
+  var GIFTABLE = ["match"]; /* 선물하기 되는 상품 (서버: src/lib/orders/policy.ts 의 GIFTABLE) */
   var WON = function (n) { return n.toLocaleString("ko-KR") + "원"; };
   var PNUM = function (id) { return Number(PRODS[id].price.replace(/[^0-9]/g, "")); };
   function openSheet() {
@@ -1665,22 +1666,29 @@
       '<div class="tiers">' + tiers + '</div>' +
       '<div class="cw-field"><label>휴대폰 번호</label><span>결과 링크와 안내 문자를 보내 드려요. 가입 없이 이 번호로 다시 볼 수 있어요.</span>' +
         '<div class="cw-ph"><input id="ph1" inputmode="numeric" maxlength="3" value="010" aria-label="휴대폰 앞자리"><input id="ph2" inputmode="numeric" maxlength="4" aria-label="휴대폰 가운데"><input id="ph3" inputmode="numeric" maxlength="4" aria-label="휴대폰 끝자리"></div></div>' +
-      '<div class="cw-field"><label>결제수단</label><div class="paym" role="radiogroup" aria-label="결제 수단">' + ["카카오페이", "네이버페이", "토스페이", "카드·계좌이체"].map(function (m, i) {
-        return '<label><input type="radio" name="paym"' + (i === 0 ? " checked" : "") + '><span>' + m + '</span></label>'; }).join("") + '</div></div>' +
+      (GIFTABLE.indexOf(id) >= 0 ? '<div class="cw-field cw-gift"><label class="cw-gift-on"><input type="checkbox" id="giftOn"><span>🎁 선물하기 · 링크로 보내면 받는 분이 자기 사주로 열어요</span></label>' +
+        '<div id="giftBox" hidden><input id="giftFrom" maxlength="20" placeholder="보내는 분 이름" aria-label="보내는 분 이름"><input id="giftTo" maxlength="20" placeholder="받는 분 이름" aria-label="받는 분 이름">' +
+        '<textarea id="giftMsg" maxlength="200" rows="2" placeholder="함께 보낼 한마디 (선택)" aria-label="선물 메시지"></textarea><span>선물은 단품만 돼요. 받는 분이 선물을 받기 전이면 7일 안에 전액 환불돼요.</span></div></div>' : '') +
+      '<div class="cw-field"><label>결제수단</label><span>다음 화면(토스페이먼츠)에서 카드·간편결제 중에 골라요.</span></div>' +
       '<div class="agree"><label class="all"><input type="checkbox" id="ag-all"><span>아래 내용에 모두 동의해요</span></label>' +
       '<label><input type="checkbox" class="ag"><span>[필수] 이용약관에 동의해요 <a class="ag-view" href="/terms" target="_blank" rel="noopener">보기</a></span></label>' +
-      '<label><input type="checkbox" class="ag"><span>[필수] 개인정보 수집·이용(생년월일시, 휴대폰 번호)에 동의해요</span></label>' +
+      '<label><input type="checkbox" class="ag"><span>[필수] 개인정보 수집·이용(생년월일시, 휴대폰 번호)과 AI 풀이를 위한 국외 이전에 동의해요 <a class="ag-view" href="/privacy" target="_blank" rel="noopener">보기</a></span></label>' +
       '<label><input type="checkbox" class="ag"><span>[필수] 디지털 콘텐츠라 풀이를 열어 본 뒤에는 청약철회가 제한된다는 점을 확인했어요 <a class="ag-view" href="/refund" target="_blank" rel="noopener">환불 규정</a></span></label></div>' +
       '<button class="btn" type="button" id="payBtn" disabled>결제하기</button>' +
-      '<p class="sheet-msg" id="sheetMsg" hidden>샘플 화면이라 여기까지만 보여 드려요. 실제 사이트에서는 토스 결제창이 열리고, 나머지 장이 한 장씩 채워져요.</p>' +
+      '<p class="sheet-msg" id="sheetMsg" hidden></p>' +
       '<button class="skip" type="button" id="closeSheet">닫기</button></div>';
     document.body.appendChild(back);
     var all = back.querySelector("#ag-all"), ags = back.querySelectorAll(".ag"), pay = back.querySelector("#payBtn"), phs = back.querySelectorAll(".cw-ph input");
+    var giftOn = back.querySelector("#giftOn"), busy = false;
+    if (giftOn) { giftOn.addEventListener("change", sync); back.querySelectorAll("#giftBox input").forEach(function (x) { x.addEventListener("input", sync); }); }
     function amt() { var r = back.querySelector('input[name="tier"]:checked'); return Number(r.dataset.amt); }
     function sync() {
       var ok = Array.prototype.every.call(ags, function (a) { return a.checked; });
       var digits = Array.prototype.map.call(phs, function (x) { return x.value; }).join("").replace(/\D/g, "");
-      all.checked = ok; pay.disabled = !ok || digits.length < 10;
+      var gOn = giftOn && giftOn.checked;
+      if (giftOn) { back.querySelector("#giftBox").hidden = !gOn; back.querySelectorAll('input[name="tier"]').forEach(function (r, k) { if (k > 0) { r.disabled = gOn; if (gOn && r.checked) back.querySelector('input[name="tier"]').checked = true; } }); }
+      var gOk = !gOn || (back.querySelector("#giftFrom").value.trim() && back.querySelector("#giftTo").value.trim());
+      all.checked = ok; pay.disabled = busy || !ok || !gOk || digits.length < 10;
       pay.textContent = WON(amt()) + " 결제하기";
       back.querySelectorAll(".tier").forEach(function (t) { t.classList.toggle("on", t.querySelector("input").checked); });
     }
@@ -1688,7 +1696,22 @@
     back.querySelectorAll('input[name="tier"]').forEach(function (r) { r.addEventListener("change", sync); });
     all.addEventListener("change", function () { ags.forEach(function (a) { a.checked = all.checked; }); sync(); });
     ags.forEach(function (a) { a.addEventListener("change", sync); });
-    pay.addEventListener("click", function () { back.querySelector("#sheetMsg").hidden = false; });
+    /* 주문을 서버에 먼저 만들고(금액은 서버가 정해요) → 토스 결제 화면(/checkout)으로 */
+    pay.addEventListener("click", function () {
+      var msg = back.querySelector("#sheetMsg"), r = back.querySelector('input[name="tier"]:checked');
+      var phone = Array.prototype.map.call(phs, function (x) { return x.value; }).join("");
+      var gOn = giftOn && giftOn.checked, sv = loadSaved();
+      var body = { item: r.value, phone: phone, agreed: true, profile: gOn ? null : sv };
+      if (gOn) body.gift = { fromName: back.querySelector("#giftFrom").value, toName: back.querySelector("#giftTo").value, message: back.querySelector("#giftMsg").value };
+      busy = true; sync(); msg.hidden = true; pay.textContent = "결제 화면 여는 중…";
+      fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (res) { return res.json().then(function (d) { if (!res.ok) throw new Error(d.error || "주문을 만들지 못했어요."); return d; }); })
+        .then(function (d) {
+          try { sessionStorage.setItem("hanbam-checkout", JSON.stringify({ orderId: d.orderId, orderName: d.orderName, amount: d.amount, token: d.token, customerKey: d.customerKey, phone: phone.replace(/\D/g, ""), product: id, gift: !!gOn })); } catch (e) {}
+          location.href = "/checkout";
+        })
+        .catch(function (e) { busy = false; msg.textContent = e.message; msg.hidden = false; sync(); });
+    });
     TS.onChange = function () { var t0 = back.querySelector(".tier"); if (!t0) return;
       t0.querySelector("input").dataset.amt = PRICE(id); t0.querySelector(".tier-price").innerHTML = price0(); t0.querySelector(".tier-main > span").innerHTML = perk0(); sync(); };
     function close() { back.remove(); document.removeEventListener("keydown", onKey); TS.onChange = null; }
@@ -1845,6 +1868,31 @@
     body.querySelectorAll("[data-go2]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.go2); }); });
   }
 
+  /* ---------- 결제한 풀이: 브라우저에 저장된 주문(hanbam-orders)을 서버에 확인해서 잠금 대신 "결제 완료" 표시 ---------- */
+  var PAID = null;
+  function paidProducts() {
+    if (PAID) return PAID;
+    var list = []; try { list = JSON.parse(localStorage.getItem("hanbam-orders") || "[]"); } catch (e) {}
+    PAID = Promise.all(list.filter(function (p) { return p.orderId && p.orderId.indexOf("gift:") !== 0; }).map(function (p) {
+      return fetch("/api/orders/" + encodeURIComponent(p.orderId) + "?token=" + encodeURIComponent(p.token), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : { unlocked: [] }; }).then(function (d) { return (d.unlocked || []).map(function (k) { return { prod: k, orderId: p.orderId, token: p.token }; }); })
+        .catch(function () { return []; });
+    })).then(function (all) { return [].concat.apply([], all); });
+    return PAID;
+  }
+  function applyPaid(prod) {
+    paidProducts().then(function (list) {
+      var hit = list.filter(function (x) { return x.prod === prod; })[0];
+      if (!hit || document.getElementById("v-result").hidden) return;
+      document.querySelectorAll("#v-result .unlock-card").forEach(function (c) {
+        c.outerHTML = '<div class="paid-card"><b>결제가 완료된 풀이예요</b><p>전체 풀이를 준비하고 있어요. 이 브라우저에서 언제든 다시 열 수 있어요.</p></div>';
+      });
+      var bar = document.querySelector("#v-result .cta-bar"); if (bar) bar.hidden = true;
+      /* 전체 풀이 본문을 실제로 화면에 띄울 때(AI 풀이 연결 후) 아래를 불러 "열어 봄"을 기록해요. 환불 계산에 쓰여요.
+         fetch("/api/orders/" + hit.orderId + "/open", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: hit.token, product: prod }) }); */
+    });
+  }
+
   /* ---------- 화면 전환 ---------- */
   var VIEWS = ["home", "intro", "form", "result", "today", "box", "me"], TABS = ["home", "today", "box", "me"];
   /* 결과: 아래 결제 막대는 첫 정곡 상자를 지나면 나타남 */
@@ -1871,7 +1919,7 @@
     cancelAnimationFrame(skyRAF); clearTimeout(typeTimer); clearTimers();
     if (v === "intro") { startSky(); runHeroBubble(); setupScenes(); setupFilm(); setupStory(); setupFlow(); if (!qBody.innerHTML) qGo(0); }
     if (v === "form") startForm(true);
-    if (v === "result") { var s = (state && state.birth) ? state : (loadSaved() || SAMPLE); renderResult(s); resultBar(); }
+    if (v === "result") { var s = (state && state.birth) ? state : (loadSaved() || SAMPLE); renderResult(s); resultBar(); applyPaid(s.prod || CUR); }
   }
   function go(v) { if (v === "intro") v = CUR; if (location.hash === "#" + v) show(v); else location.hash = v; }
   document.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.go); }); });

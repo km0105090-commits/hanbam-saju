@@ -233,6 +233,17 @@ html.mz-late body { background: #050c20; }
 .paym span { display: block; text-align: center; padding: 12px 2px; border-radius: 10px; border: 1px solid #ddd; font-size: 13.5px; font-weight: 700; color: #555; background: #fff; }
 .paym input:checked + span { border-color: #111; color: #111; box-shadow: 0 0 0 1px #111 inset; }
 .paym input:focus-visible + span { outline: 2px solid #1d3a72; }
+/* 결제 시트: 선물하기 */
+.cw-gift .cw-gift-on { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 14px; cursor: pointer; }
+.cw-gift #giftBox { display: grid; gap: 6px; }
+.cw-gift #giftBox[hidden] { display: none; }
+.cw-gift input:not([type]), .cw-gift textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #ddd; background: #fafafa; color: #111; font: 500 15px var(--f-body); resize: vertical; }
+.cw-gift #giftBox > span { font-size: 12px; color: #888; }
+.tier input:disabled ~ * { opacity: .4; }
+/* 결제 후: 잠금 대신 "결제 완료" 안내 */
+#v-result .paid-card { display: grid; gap: 8px; margin: 18px 0; padding: 20px 18px; border-radius: 18px; background: #fff; color: #111; box-shadow: 0 10px 30px rgba(40,30,10,.15); }
+#v-result .paid-card b { font-size: 17px; }
+#v-result .paid-card p { margin: 0; font-size: 14px; color: #555; }
 .cw-sheet .agree, .cw-sheet .agree label { color: #333; }
 .cw-sheet .agree .all { border-color: #eee; }
 .cw-sheet .btn { background: #111; color: #fff; box-shadow: none; border-radius: 12px; padding: 17px; font-size: 16px; }

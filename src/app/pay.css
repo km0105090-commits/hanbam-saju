@@ -1,0 +1,27 @@
+/* 결제 · 선물 · 운영자 화면 */
+.pay-wide { max-width: 1080px; }
+.pay-card { margin: 16px 0; padding: 18px; border-radius: 16px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--line); }
+.pay-card b { color: var(--ink); }
+.pay-row { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--ink-soft); }
+.pay-row strong { font-size: 18px; color: var(--gold, #e6c98a); }
+.pay-widget { margin: 16px 0; border-radius: 16px; overflow: hidden; background: #fff; }
+.pay-btn { display: block; width: 100%; padding: 15px; border: 0; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer; background: var(--gold, #e6c98a); color: #1a1407; text-align: center; text-decoration: none; }
+.pay-btn[disabled] { opacity: .45; cursor: default; }
+.pay-btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); margin-top: 8px; }
+.pay-msg { font-size: 14px; color: var(--ink-soft); }
+.pay-err { color: #ff9b8a; }
+.pay-test { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 999px; font-size: 12px; background: #3b2a06; color: #ffd779; }
+.pay-copy { display: flex; gap: 8px; margin-top: 10px; }
+.pay-copy input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0,0,0,.25); color: var(--ink); font-size: 13px; }
+.pay-copy button { padding: 10px 14px; border-radius: 10px; border: 0; background: var(--gold, #e6c98a); color: #1a1407; font-weight: 700; cursor: pointer; }
+.gift-letter { margin: 18px 0; padding: 22px 20px; border-radius: 18px; background: #f6ecd8; color: #2a2116; font-family: var(--f-display, serif); line-height: 1.8; }
+.gift-letter small { display: block; color: #7a6548; font-size: 13px; }
+.gift-letter p { color: #2a2116; font-size: 16px; white-space: pre-wrap; }
+.adm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.adm-table th, .adm-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--ink-soft); }
+.adm-table th { color: var(--ink); white-space: nowrap; }
+.adm-table td small { display: block; color: var(--mute); }
+.adm-table select, .adm-table button, .adm-login input { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: rgba(0,0,0,.3); color: var(--ink); font-size: 13px; }
+.adm-table button { background: #6b1f18; border-color: #a33; cursor: pointer; }
+.adm-login { display: flex; gap: 8px; }
+.adm-login input { flex: 1; padding: 10px; }

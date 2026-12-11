@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test tests/saju.test.ts tests/timesale.test.ts"
+    "test": "node --test tests/saju.test.ts tests/timesale.test.ts tests/orders.test.ts"
   },
   "dependencies": {
     "korean-lunar-calendar": "^0.4.0",
