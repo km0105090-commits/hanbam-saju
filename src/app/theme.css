@@ -581,3 +581,8 @@ html.mz-late body { background: #050c20; }
 .ts-price { white-space: nowrap; }
 .ts-price .ts-was { display: block; font-size: 12px; margin: 0; }
 .cw-price-row .ts-was { color: #999; }
+
+/* 이용약관 · 환불 규정 링크 */
+.cw-foot a, .footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.menu-list a.menu-link { display: block; padding: 15px 16px; background: var(--night-1); font-size: 15px; color: var(--ink); text-decoration: none; }
+.agree .ag-view { margin-left: 4px; font-size: 12px; color: inherit; opacity: .7; text-decoration: underline; text-underline-offset: 2px; }

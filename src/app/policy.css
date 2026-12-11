@@ -1,0 +1,26 @@
+/* 이용약관 · 환불 규정 페이지 */
+.pol { max-width: 720px; margin: 0 auto; padding: 0 20px 64px; color: var(--ink); line-height: 1.75; }
+.pol a { color: inherit; }
+.pol-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; background: rgba(7, 17, 42, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.pol-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--f-display, serif); font-weight: 700; font-size: 17px; letter-spacing: .08em; }
+.pol-seal { display: inline-grid; place-items: center; width: 24px; height: 24px; background: var(--cinnabar, #b3342a); color: #f6e9d6; border-radius: 3px 5px 2px 4px; font-size: 9px; line-height: 1.02; letter-spacing: 0; writing-mode: vertical-rl; transform: rotate(-3deg); }
+.pol-tabs { display: flex; gap: 4px; }
+.pol-tabs a { padding: 6px 12px; border-radius: 999px; font-size: 13.5px; text-decoration: none; color: var(--ink-soft); border: 1px solid transparent; }
+.pol-tabs a[aria-current="page"] { color: var(--ink); border-color: var(--gold-soft, rgba(230,201,138,.38)); background: rgba(255,255,255,.05); }
+.pol-body h1 { margin: 32px 0 4px; font-family: var(--f-display, serif); font-size: 26px; letter-spacing: .02em; }
+.pol-date { margin: 0 0 28px; font-size: 13px; color: var(--mute); }
+.pol-body h2 { margin: 36px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 17px; color: var(--gold, #e6c98a); }
+.pol-body h3 { margin: 22px 0 6px; font-size: 15px; }
+.pol-body p, .pol-body li { font-size: 14.5px; color: var(--ink-soft); }
+.pol-body ol, .pol-body ul { padding-left: 1.3em; margin: 6px 0; }
+.pol-body li { margin: 4px 0; }
+.pol-body strong { color: var(--ink); }
+.pol-summary { margin: 0 0 8px; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--line); }
+.pol-summary p { margin: 0 0 6px; font-weight: 600; color: var(--ink); }
+.pol-summary ul { margin: 0; }
+.pol-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+.pol-table th, .pol-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--ink-soft); }
+.pol-table th { color: var(--ink); font-weight: 600; width: 38%; }
+.pol-foot { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--mute); line-height: 1.7; }
+.pol-foot p { margin: 0; }
+.pol-foot-links { margin-top: 10px !important; }
